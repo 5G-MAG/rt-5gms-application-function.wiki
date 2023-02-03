@@ -5,9 +5,9 @@ The 5GMS Application Function is part of the 5G Media Streaming framework, and a
 In this wiki you will find information about installing and running the Application Function in a variety installation scenarios, a compatibility guide to indicate which Application Function releases work with which Application Server releases and information about developing and contributing to this project.
 
 # Wiki Contents
-- [Introduction the the 5GMS Application Function](introduction)
-- [Installation Guides](installing)
-  - [Installing as a system service](installing-system)
-  - [Installing for development and testing](installing-developer)
-- [Compatibility information](compatibility-guide)
-- [Developing and Contributing](developer)
+- [Introduction to the 5GMS Application Function](Introduction-to-the-5GMS-Application-Function)
+- [Installation Guides](Installation-Guides)
+  - [Installing as a system service](Installing-as-a-system-service)
+  - [Installing for development and testing](Installing-for-development-and-testing)
+- [Compatibility information](Compatibility-information)
+- [Developing and Contributing](Developing-and-Contributing)
