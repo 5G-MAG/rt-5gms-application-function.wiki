@@ -1,16 +1,80 @@
 # Configuration of the 5GMS Application Function
 
-**TODO: Intro**
+The configuration file for the 5GMS Application function contains several settings
 
 ## File Locations
 
+The configuration file for the 5GMS Application Function can be found in `${prefix}/etc/open5gs/msaf.yaml`, where `${prefix}` is
+the prefix used in the `meson` command (or `/usr/local` by default). By default this means that the configuration file will be
+found in `/usr/local/etc/open5gs/msaf.yaml`.
+
+The location of the configuration file can be overridden at run-time by using the `-c` command line parameter with the
+`open5gs-msafd` command, for example:
+
+```bash
+/usr/local/bin/open5gs-msafd -c local-5gmsaf-config.yaml
+```
+
 ## Configuration File Format
 
-### M5 Interface Listening Address
+The configuration file is written in [YAML](https://yaml.org/) 1.1 file format.
 
-### Application Servers
+Various settings in the file control things like logging output, listening and connection addresses, details of associated 5GMS
+Application Servers and other presets.
 
-### Logging
+### Notation
+
+Throughout this documentation we refer to the location of these configuration properties using a '`.`' separated path. Where a property name contains a `.` character it will be quoted using double quotes. For eaxmple, take the following snippet of YAML:
+
+```yaml
+YAML:
+  files contain:
+  - version 1.1: textual value
+```
+
+We would refer to the field holding the value '`textual value`' as `YAML.files contain."version 1.1"`.
+
+### Configuration Structure
+
+The following are the properties in the 5GMS Application Function configuration file and typical/default values:
+
+```yaml
+logging:
+  level: info
+  domain: msaf
+
+msaf:
+  open5gsIntegration: false
+  sbi:
+    - addr: 0.0.0.0
+      port: 7778
+  applicationServers:
+    - canonicalHostname: localhost
+      urlPathPrefixFormat: /m4d/provisioning-session-{provisioningSessionId}/
+      m3Port: 7777                                                         # Since v1.1.0
+  certificate: examples/CertificatesIndex.json                             # Removed in v1.2.0
+  contentHostingConfiguration: examples/ContentHostingConfiguration.json   # Removed in v1.2.0
+  provisioningSessionId: 12345678-9abc-def0-123456789abc                   # Removed in v1.1.0
+
+nrf:
+  sbi:
+    - addr:
+      - 127.0.0.10
+      - ::1
+      port: 7777
+
+parameter:
+  no_ipv4: false
+  no_ipv6: false
+  prefer_ipv4: false
+
+time:
+  nf_instance:
+    heartbeat: 0
+  message:
+    duration: 10000
+
+```
 
 ### Referencing other files
 
@@ -24,13 +88,107 @@ The following properties may optionally contain relative paths:
 - `msaf.contentHostingConfiguration` - This is a ContentHostingConfiguration JSON object used to configure the 5GMS Application
   Server, see [ContentHostingConfiguration file](#contenthostingconfiguration-file) for more details.
 
-#### ContentHostingConfiguration file
+## Configuration Properties
+
+This section lists the properties in the configuration file, their use and valid values.
+
+### Logging
+
+**Location(s):** `logging.level` and `logging.domain`
+
+#### Logging Level
+
+The `logging.level` indicates the minimum level of logging messages that will be output. The default is `info`.
+
+Allowable values are: `trace`, `debug`, `info`, `warn`, `error`, `fatal` and `none`
+
+When `logging.domain` is also set, then this setting only affects the minimum logging level for the listed domains.
+
+#### Logging Domain
+
+The `logging.domain` property limits the affect of the `logging.level` property. This contains a comma separated list of domains.
+
+Domains relevant to the 5GMS Application Function are:
+- `msaf` - 5GMS Application Function specific logging
+- `sbi`  - Open5GS SBI library functions for Client/Server operations.
+- `app`  - Open5GS App library functions for generic Open5GS application routines.
+- `core` - Open5GS Core functions (e.g. low level socket handling, textual parsing and formatting, and memory management routines).
+
+#### Suggested Logging Configurations
+
+To reduce logging to warnings, errors and fatal messages only:
+
+```yaml
+logging:
+  level: warn
+```
+
+To stop all logging:
+
+```yaml
+logging:
+  level: none
+```
+
+To turn debugging output on for the 5GMS Application Function:
+
+```yaml
+logging:
+  level: debug
+  domain: msaf
+```
+
+### Open5GS integration
+
+**Location(s):** `msaf.open5gsIntegration`
+
+This is a boolean value (`true` or `false`) which indicates whether or not the 5GMS Application Function will attempt to register with a 5G Core, specifically the NRF.
+
+If this value is `true` then the `nrf` properties will describe the connection information for the NRF to register with. See [NRF Connection](#nrf-connection) for more details.
+
+### M5 Interface Listening Address
+
+**Location(s):** `msaf.sbi.addr` and `msaf.sbi.port`
+
+The listening IP address is set in `msaf.sbi.addr` and the TCP port number is set in `msaf.sbi.port`.
+
+### Application Servers
+
+**Location(s):** `msaf.applicationServers`
+
+This property is a list of associated 5GMS Application Servers. Each entry in the list must contain `canonicalHostname`,
+`urlPathPrefixFormat` and `m3Port` (since v1.1.0) properties.
+
+The `canonicalHostname` is the hostname or IP address of the Application Server. This is used to generate `mediaPlayerEntry` URLs for the ServiceAccessInformation objects available at interface M5 if no `domainNameAlias` is given in the ContentHostingConfiguration. From v1.1.0 of the Application Function, this is also the address that the Application Function will use for interface M3 communication with the Application Server.
+
+The `urlPathPrefixFormat` is a template string that is used to set the first part of the URL path for distributions from the Application Server at interface M4. Where the template contains `{provisioningSessionId}` will be replaced by the provisioing session Id that is associated with the ContentHostingConfiguration.
+
+The TCP port at which the Application Server interface at M3 is listening is defined by the `m3Port` property. The combination of `canonicalHostname` and `m3Port` identifies the connection address that the Application Function will use. This property is only available from v1.1.0 onwards.
+
+Example:
+```yaml
+msaf:
+  applicationServers:
+    - canonicalHostname: localhost
+      urlPathPrefixFormat: /{provisioningSessionId}/
+      m3Port: 7777
+```
+
+### ContentHostingConfiguration file
+
+<span style='color:red'>**Note:** This setting will be removed from v1.2.0 onwards</span>
+
+**Location(s):** `msaf.contentHostingConfiguration`
 
 The hosting configuration to use comes from a ContentHostingConfiguration JSON object held in an external file. The file-path to this JSON file is stored in the `msaf.contentHostingConfiguration` property using an absolute or relative (to the `msaf.yaml` configuration file) file-path.
 
 The ContentHostingConfiguration determines the configuration of the 5GMS Application Server including which certificates and keys to send to the Application Server.
 
-#### Certificates Index
+### Certificates Index
+
+<span style='color:red'>**Note:** This setting will be removed from v1.2.0 onwards</span>
+
+**Location(s):** `msaf.certificates`
 
 To test the distribution of media via secure HTTPS, the 5GMS Application Function (and at runtime the 5GMS Application Server which
 will provide the hosting of the media) needs to be configured with one or more private key and public certificate pairs that can be
@@ -41,6 +199,17 @@ To provide this configuration the 5GMS Application Function, an index file is us
 The filename of this JSON index file is stored in the `msaf.certificates` property of the `msaf.yaml` configuration file as a relative (to the configuration file) or absolute path.
 
 For a utility to quickly generate self-signed test certificates for a configuration please see the section below on [Generating Test Certificates](#generating-test-certificates).
+
+### Provisioning Session Id
+
+<span style='color:red'>**Note:** This setting is removed from v1.1.0 onwards</span>
+
+**Location(s):** `msaf.provisioningSessionId`
+
+This setting provides the ProvisioningSessionId to use for MVP#2. This is here so that the Application Function and Application
+Server can be synchronised with the same identifier in their respective configurations.
+
+This is the only ProvisioningSessionId the MVP#2 5GMS Application Function will use.
 
 ## Generating Test Certificates
 
