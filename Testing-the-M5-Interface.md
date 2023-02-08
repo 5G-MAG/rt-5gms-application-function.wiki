@@ -146,9 +146,8 @@ for the `mediaPlayerEntry` in the ServiceAccessInformation.
 1. Create the self signed certificate:
 
    ```bash
-   ~/rt-5gms-application-function/subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py \
-       ~/rt-5gms-application-function/examples/ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest_http_and_https.json \
-       ~/rt-5gms-application-function/examples/Certificates.json
+   cd ~/rt-5gms-application-function
+   subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py --af-conf=install/etc/open5gs/msaf.yaml
    ```
 
    (see the information about [generating test certificates](Configuring-the-Application-Function.md#generating-test-certificates)

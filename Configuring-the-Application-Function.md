@@ -213,26 +213,29 @@ This is the only ProvisioningSessionId the MVP#2 5GMS Application Function will 
 
 ## Generating Test Certificates
 
-To make the generation of certificates easier for testing, a script is available in the `~/rt-5gms-application-function/subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py` which will generate an appropriate set of self-signed test certificates. This script requires the `python3` and `openssl` commands to be present. The script executes in the `python3` environment and uses the `openssl` command to generate the PEM certificate and private key file.
+To make the generation of certificates easier for testing, a script is available in the `~/rt-5gms-application-function/subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py` which will generate an appropriate set of self-signed test certificates. This script requires the `python3` and `openssl` commands to be present, and the Python 3 YAML module. The script executes in the `python3` environment and uses the `openssl` command to generate the PEM certificate and private key file.
 
-If `openssl` or `python3` are not already installed then they can be installed from your system package manager, for example:
+If `openssl`, `python3` or Python3 yaml module are not already installed then they can be installed from your system package manager, for example:
 
 **Ubuntu/Debian and deviratives**
 ```bash
-sudo apt -y install openssl python3
+sudo apt -y install openssl python3 python3-yaml
 ```
 
 **RedHat/CentOS/Fedora/Rocky and derivatives**
 ```bash
-sudo dnf -y install openssl python3
+sudo dnf -y install openssl python3 python3-pyyaml
 ```
 
-The `make_self_signed_certs.py` script takes two command line parameters, the first is the file-path for the ContentHostingConfiguration JSON file and the second is the file-path of the certificates index JSON file. The script will examine the ContentHostingConfiguration for the certificateIds that are referenced and will create the private key and public certificate in PEM format at the file-path referenced from the certificates index JSON file. The generated certificates are self-signed, valid for 30 days and will include the `canonicalDomainName` and any `domainNameAlias` values as Subject Alternative Names for the certificate.
+The `make_self_signed_certs.py` script takes either an Application Function configuration file path or two command line parameters, the first is the file-path for a ContentHostingConfiguration JSON file representing the output of the Application Function and the
+second is the file-path of a certificates index JSON file. When using this script with the Application Function it is easier to use
+the former command syntax.
+
+The script will examine the Application Function configuration file and extract the ContentHostingConfiguration. This is then examined for the certificateIds that are referenced and will create the private key and public certificate in PEM format at the file-path referenced from the certificates index JSON file. The generated certificates are self-signed, valid for 30 days and will include the `canonicalHostame` from the AF configuration and any `domainNameAlias` values from the ContentHostingConfiguration as Subject Alternative Names for the generated certificates.
 
 For example:
 
 ```bash
 ~/rt-5gms-application-function/subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py \
-    ~/rt-5gms-application-function/examples/ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest_https.json \
-    ~/rt-5gms-application-function/examples/Certificates.json
+    --af-conf=/usr/local/etc/open5gs/msaf.yaml
 ```
