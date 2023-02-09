@@ -85,7 +85,7 @@ meson install -C build --no-rebuild
 
 The configuration can be found in `~/rt-5gms-application-function/install/etc/open5gs/msaf.yaml`. Edit this YAML file to change the operating configuration of the 5GMS Application Function.
 
-See the [Configuring the Application Function](Configuring-the-Application-Function.md) page for more details on the settings.
+See the [Configuring the Application Function](Configuring-the-Application-Function) page for more details on the settings.
 
 ## Running
 

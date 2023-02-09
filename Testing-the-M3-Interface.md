@@ -1,6 +1,6 @@
 # Testing: M3 Interface
 
-To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User.md).
+To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User).
 
 # Configuration
 

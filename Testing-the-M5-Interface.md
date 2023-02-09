@@ -1,6 +1,6 @@
 # Testing: M5 Interface
 
-To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User.md).
+To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User).
 
 # Configuration
 
@@ -83,7 +83,7 @@ If the ContentHostingConfiguration does not contain any `distributionConfigurati
 1. Configure the `msaf.yaml` file to use:
    - The example `ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest.json` file in the `msaf.contentHostingConfiguration` property
 
-   (See [Configuring the Application Function](Configuring-the-Application-Function.md) for more details on configuration)
+   (See [Configuring the Application Function](Configuring-the-Application-Function) for more details on configuration)
 
 1. Start the AF, e.g.:
 
@@ -141,7 +141,7 @@ for the `mediaPlayerEntry` in the ServiceAccessInformation.
      `msaf.contentHostingConfiguration` property
    - The example `Certificates.json` file in the `msaf.certificates` property
 
-   (see [Configuring the Application Function](Configuring-the-Application-Function.md) for more details on configuration).
+   (see [Configuring the Application Function](Configuring-the-Application-Function) for more details on configuration).
 
 1. Create the self signed certificate:
 
@@ -150,7 +150,7 @@ for the `mediaPlayerEntry` in the ServiceAccessInformation.
    subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py --af-conf=install/etc/open5gs/msaf.yaml
    ```
 
-   (see the information about [generating test certificates](Configuring-the-Application-Function.md#generating-test-certificates)
+   (see the information about [generating test certificates](Configuring-the-Application-Function#generating-test-certificates)
    for more details)
 
 1. Start the AF, e.g.:
