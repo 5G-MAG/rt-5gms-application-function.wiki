@@ -4,11 +4,16 @@ To prepare, follow the instructions for [local user building and installation](T
 
 # Configuration
 
-These tests need no special configuration, however you should note the `msaf.sbi.addr` and `msaf.sbi.port` settings, from the `msaf.yaml` configuration file you are using, that be used to provide the listening port for the M5 interface.
+These tests use test configurations from the `examples` directory. Some of these example configuration will need self-signed public certificates generating, and appropriate instructions are included to run the generation script with the correct configuration where appropriate.
 
-The `msaf.yaml` file in use will be one of (in preference order):
+The `msaf.yaml` file in use by the Application Function is one of (in preference order):
 - The file passed on the command line using the `-c` parameter.
 - `${prefix}/etc/open5gs/msaf.yaml`
+
+These tests use the `-c` command line parameter to override the default configuration location.
+
+See [Configuring the Application Function](Configuring-the-Application-Function) for more details on Application Function
+configuration.
 
 # Testing
 
@@ -80,15 +85,10 @@ If the ContentHostingConfiguration does not contain any `distributionConfigurati
 
 1. Stop the AF if it is running.
 
-1. Configure the `msaf.yaml` file to use:
-   - The example `ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest.json` file in the `msaf.contentHostingConfiguration` property
-
-   (See [Configuring the Application Function](Configuring-the-Application-Function) for more details on configuration)
-
-1. Start the AF, e.g.:
+1. Start the AF with the `Test_http_canonical-msaf.yaml` example configuration, e.g.:
 
    ```bash
-   ~/rt-5gms-application-function/install/bin/open5gs-msafd
+   ~/rt-5gms-application-function/install/bin/open5gs-msafd -c ~/rt-5gms-application-function/examples/Test_http_canonical-msaf.yaml
    ```
 
 1. Using the provisioning session id from the AF log output perform a GET request on the interface URL.
@@ -136,27 +136,20 @@ for the `mediaPlayerEntry` in the ServiceAccessInformation.
 
 1. Stop the AF if it is running.
 
-1. Configure the `msaf.yaml` file to use:
-   - The example `ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest_http_and_https.json` file in the
-     `msaf.contentHostingConfiguration` property
-   - The example `Certificates.json` file in the `msaf.certificates` property
-
-   (see [Configuring the Application Function](Configuring-the-Application-Function) for more details on configuration).
-
 1. Create the self signed certificate:
 
    ```bash
    cd ~/rt-5gms-application-function
-   subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py --af-conf=install/etc/open5gs/msaf.yaml
+   subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py --af-conf=examples/Test_https_canonical-msaf.yaml
    ```
 
    (see the information about [generating test certificates](Configuring-the-Application-Function#generating-test-certificates)
    for more details)
 
-1. Start the AF, e.g.:
+1. Start the AF with the `Test_https_canonical-msaf.yaml` configuration, e.g.:
 
    ```bash
-   ~/rt-5gms-application-function/install/bin/open5gs-msafd
+   ~/rt-5gms-application-function/install/bin/open5gs-msafd -c ~/rt-5gms-application-function/examples/Test_https_canonical-msaf.yaml
    ```
 
 1. Using the provisioning session id from the AF log output perform a GET request on the interface URL.
@@ -193,8 +186,8 @@ for the `mediaPlayerEntry` in the ServiceAccessInformation.
    The HTTP response is a 200 status code with the body containing a ServiceAccessInformation JSON object. The
    `provisioningSessionId` in the ServiceAccessInformation object should match the id presented in the request URL. The
    `provisioningSessionType` will be "DOWNLINK". The `mediaPlayerEntry` will be a "https://" URL (to show the AF is giving
-   preference to the HTTPS access point) for the canonical name set in the `msaf.yaml` file in the
-   `msaf.applicationServers.canonicalHostname` property, and a path starting with the value of the
+   preference to the HTTPS access point) for the canonical name `localhost` (set in the `Test_https_canonical-msaf.yaml` file in the
+   `msaf.applicationServers.canonicalHostname` property), and a path starting with the value of the
    `msaf.applicationServers.urlPathPrefixFormat` and ending in "`/BigBuckBunny_4s_onDemand_2014_05_09.mpd`" (which comes from the
    `entryPointPath` in the ContentHostingConfiguration).
 
@@ -207,12 +200,10 @@ ServiceAccessInformation in preference to the canonical hostname of the AS.
 To test this:
 1. Stop the AF process.
 
-1. Reconfigure the `msaf.conf`
-
-1. Start the AF, e.g.:
+1. Start the AF with the `Test_http_domain_alias-msaf.yaml` configuration, e.g.:
 
    ```bash
-   ~/rt-5gms-application-function/install/bin/open5gs-msafd
+   ~/rt-5gms-application-function/install/bin/open5gs-msafd -c ~/rt-5gms-application-function/examples/Test_http_domain_alias-msaf.yaml
    ```
 
 1. Using the provisioning session id from the AF log output perform a GET request on the interface URL.
@@ -241,18 +232,18 @@ To test this:
        "provisioningSessionId":    "0c5cc9e6-a6dd-41ed-ae90-e781c44d0f0c",
        "provisioningSessionType":  "DOWNLINK",
        "streamingAccess":  {
-           "mediaPlayerEntry": "https://localhost/m4d/provisioning-session-0c5cc9e6-a6dd-41ed-ae90-e781c44d0f0c/BigBuckBunny_4s_onDemand_2014_05_09.mpd"
+           "mediaPlayerEntry": "https://media.example.com/m4d/provisioning-session-0c5cc9e6-a6dd-41ed-ae90-e781c44d0f0c/BigBuckBunny_4s_onDemand_2014_05_09.mpd"
        }
    }
    ```
 
    The HTTP response is a 200 status code with the body containing a ServiceAccessInformation JSON object. The
    `provisioningSessionId` in the ServiceAccessInformation object should match the id presented in the request URL. The
-   `provisioningSessionType` will be "DOWNLINK". The `mediaPlayerEntry` will be a "https://" URL (to show the AF is giving
-   preference to the HTTPS access point) for the canonical name set in the `msaf.yaml` file in the
-   `msaf.applicationServers.canonicalHostname` property, and a path starting with the value of the
-   `msaf.applicationServers.urlPathPrefixFormat` and ending in "`/BigBuckBunny_4s_onDemand_2014_05_09.mpd`" (which comes from the
-   `entryPointPath` in the ContentHostingConfiguration).
+   `provisioningSessionType` will be "DOWNLINK". The `mediaPlayerEntry` will be a "http://" URL followed by the
+   `distributionConfigurations.domainNameAlias` property from the example
+   `ContentHostingConfiguration_Big-Buck-Bunny_domain-name_http.json` file, and a path starting with the value of the
+   `msaf.applicationServers.urlPathPrefixFormat` from the `Test_http_domain_alias-msaf.yaml` configuration file and ending in
+   "`/BigBuckBunny_4s_onDemand_2014_05_09.mpd`" (which comes from the `entryPointPath` in the ContentHostingConfiguration).
 
 
 ### Testing No Such Provisioning Session
