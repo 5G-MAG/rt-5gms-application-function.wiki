@@ -4,9 +4,9 @@ At the moment this is just a holding page.
 
 # How to contribute
 
-## License Agreement
+## Contributor Agreement
 
-**TODO: details of signing the license agreement here**
+**TODO: details of signing the contributor agreement here**
 
 ## Raising Issues
 
@@ -20,7 +20,7 @@ At the moment this is just a holding page.
 
 ### Testing release candidates
 
-**TODO: How releases are tested 
+**TODO: How releases are tested**
 
 ### Release Process
 
@@ -45,3 +45,4 @@ The following is a list of possible areas of the project to work on:
 - QoS Policy management
 - Edge Computing integration
 - Content Preparation
+- 5GMBS seamless switching
