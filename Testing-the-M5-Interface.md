@@ -53,6 +53,7 @@ Expected result:
 	"instance":	"/service-access-information"
 }
 ```
+**Note:** There may also be additional HTTP library information lines output by curl starting with a `*` character interspersed with the output.
 
 AF log output:
 ```
@@ -121,6 +122,7 @@ If the ContentHostingConfiguration does not contain any `distributionConfigurati
        }
    }
    ```
+   **Note:** There may also be additional HTTP library information lines output by curl starting with a `*` character interspersed with the output.
 
    The HTTP response is a 200 status code with the body containing a ServiceAccessInformation JSON object. The
    `provisioningSessionId` in the ServiceAccessInformation object should match the id presented in the request URL. The
@@ -182,6 +184,7 @@ for the `mediaPlayerEntry` in the ServiceAccessInformation.
        }
    }
    ```
+   **Note:** There may also be additional HTTP library information lines output by curl starting with a `*` character interspersed with the output.
 
    The HTTP response is a 200 status code with the body containing a ServiceAccessInformation JSON object. The
    `provisioningSessionId` in the ServiceAccessInformation object should match the id presented in the request URL. The
@@ -236,6 +239,7 @@ To test this:
        }
    }
    ```
+   **Note:** There may also be additional HTTP library information lines output by curl starting with a `*` character interspersed with the output.
 
    The HTTP response is a 200 status code with the body containing a ServiceAccessInformation JSON object. The
    `provisioningSessionId` in the ServiceAccessInformation object should match the id presented in the request URL. The
@@ -260,7 +264,9 @@ To test this
 
 1. Using a bogus provisioning session id, perform a GET request on the interface URL.
 
-   Example command if the provisioning session id is 0c5cc9e6-a6dd-41ed-ae90-e781c44d0f0c:
+   For example, if the provisioning session id is 0c5cc9e6-a6dd-41ed-ae90-e781c44d0f0c, then for this test we use a provisioning session id string that does not match that id.
+
+   Example command using `does-not-exist` as a provisioning session id:
 
    ```bash
    curl -v 'http://127.0.0.1:7778/3gpp-m5/v2/service-access-information/does-not-exist'
@@ -288,5 +294,6 @@ To test this
        "instance":	"/service-access-information/does-not-exist"
    }
    ```
+   **Note:** There may also be additional HTTP library information lines output by curl starting with a `*` character interspersed with the output.
 
    The HTTP response is a 404 status code with the body containing a ProblemDetail JSON object.
