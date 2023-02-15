@@ -22,7 +22,7 @@ For more information on configuring the Application Function (and generating sel
 # Testing
 
 These tests require a [5GMS Application Server](https://github.com/5G-MAG/rt-5gms-application-server) to be running. Please follow
-the instructions to [build, install and run the 5GMS Application Server](https://github.com/5G-MAG/rt-5gms-application-server#readme).
+the instructions to [build, install and run the 5GMS Application Server](https://github.com/5G-MAG/rt-5gms-application-server#readme) as a system service or the [instructions to run the AS as a local user](https://github.com/5G-MAG/rt-5gms-application-server/wiki/Development-and-Testing) for a temporary installation for testing.
 
 ## Test Simple HTTP Configuration
 
@@ -163,8 +163,14 @@ HTTPS (encrypted) distribution, SSL/TLS private key and SSL/TLS public certifica
 
    1. Using the ProvisioningSessionId from the log output, check the configuration works via the Application Server using the generated certificate:
 
+      ```bash
+      curl --cacert ~/rt-5gms-application-function/examples/certificate-1.pem -v https://localhost/m4d/provisioning-session-30ef86aa-a92f-41ed-870f-4501bf315b24/BigBuckBunny_4s_onDemand_2014_05_09.mpd
       ```
-      curl --cacert ~rt-5gms-application-function/examples/certificate-1.pem -v https://localhost/m4d/provisioning-session-30ef86aa-a92f-41ed-870f-4501bf315b24/BigBuckBunny_4s_onDemand_2014_05_09.mpd
+
+      ...or if you followed the "instructions to run the AS as a local user" then the port number used in the request URL will need to change to 8443, e.g
+
+      ```bash
+      curl --cacert ~/rt-5gms-application-function/examples/certificate-1.pem -v https://localhost:8443/m4d/provisioning-session-30ef86aa-a92f-41ed-870f-4501bf315b24/BigBuckBunny_4s_onDemand_2014_05_09.mpd
       ```
 
       This should succeed and fetch the DASH MPD file for Big Buck Bunny.
