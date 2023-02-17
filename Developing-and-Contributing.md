@@ -5,8 +5,7 @@ At the moment this is just a holding page.
 # How to contribute
 
 If you wish to contribute code to this project then you will first need sign the Contributor License Agreement (CLA). Only
-individuals and/or companies with a signed CLA can contribute code. Please visit <https://developer.5g-mag.com/> and follow the
-link to "Join the Open Developer Community" for more details and to download the CLA form.
+individuals and/or companies with a signed CLA can contribute code. Please visit <https://developer.5g-mag.com/> and <https://www.5g-mag.com/license> for more details and to download the CLA form.
 
 ## Raising Issues
 
