@@ -42,10 +42,9 @@ system installation.
 
 ## APIs
 
-- Testing the M1 Interface (Coming with v1.2.0 of the 5GMS Application Function)
-- [Testing the M3 Interface](Testing-the-M3-Interface)
+- [Testing the M1 Interface](Testing-the-M1-Interface) (Introduced with v1.2.0 of the 5GMS Application Function)
+- [Testing the M3 Interface](Testing-the-M3-Interface) (Introduced with v1.1.0 of the 5GMS Application Function)
 - [Testing the M5 Interface](Testing-the-M5-Interface)
-
 
 # Things to work on
 

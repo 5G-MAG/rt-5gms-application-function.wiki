@@ -77,10 +77,23 @@ ninja -C build
 
 ## Installing
 
+If you are upgrading from one release to the next then it is advisable to delete the old installed `msaf.yaml` configuration and
+replace it with a new one. To delete the old installed configuration use:
+
+```bash
+cd ~/rt-5gms-application-function
+rm -f install/etc/open5gs/msaf.yaml
+```
+
+To install the Application Function, its default configuration and supporting scripts:
+
 ```bash
 cd ~/rt-5gms-application-function
 meson install -C build --no-rebuild
 ```
+
+It is advisable to review the configuration file in `~/rt-5gms-application-function/install/etc/open5gs/msaf.yaml` before running
+the 5GMS Application Function for the first time after installation.
 
 ## Configuring
 

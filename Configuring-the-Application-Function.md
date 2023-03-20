@@ -48,13 +48,30 @@ msaf:
   sbi:
     - addr: 0.0.0.0
       port: 7778
+  m1:                                   # Added in v1.2.0
+    - addr: 0.0.0.0                     # Added in v1.2.0
+      port: 7778                        # Added in v1.2.0
+  m5:                                   # Added in v1.2.0
+    - addr: 0.0.0.0                     # Added in v1.2.0
+      port: 7778                        # Added in v1.2.0
+  maf:                                  # Added in v1.2.0
+    - addr: 127.0.0.25                  # Added in v1.2.0
+      port: 7777                        # Added in v1.2.0
   applicationServers:
     - canonicalHostname: localhost
       urlPathPrefixFormat: /m4d/provisioning-session-{provisioningSessionId}/
-      m3Port: 7777                                                         # Since v1.1.0
+      m3Port: 7777                                                         # Added in v1.1.0
   certificate: examples/CertificatesIndex.json                             # Removed in v1.2.0
   contentHostingConfiguration: examples/ContentHostingConfiguration.json   # Removed in v1.2.0
   provisioningSessionId: 12345678-9abc-def0-123456789abc                   # Removed in v1.1.0
+  certificateManager: /usr/local/libexec/rt-5gms/af/self-signed-certmgr    # Added in v1.2.0
+  serverResponseCacheControl:                                              # Added in v1.2.0
+    - maxAge: 60                                                           # Added in v1.2.0
+      m1ProvisioningSessions: 60                                           # Added in v1.2.0
+      m1ContentHostingConfigurations: 60                                   # Added in v1.2.0
+      m1ServerCertificates: 60                                             # Added in v1.2.0
+      m1ContentProtocols: 86400                                            # Added in v1.2.0
+      m5ServiceAccessInformation: 60                                       # Added in v1.2.0
 
 nrf:
   sbi:
@@ -142,15 +159,50 @@ logging:
 
 **Location(s):** `msaf.open5gsIntegration`
 
-This is a boolean value (`true` or `false`) which indicates whether or not the 5GMS Application Function will attempt to register with a 5G Core, specifically the NRF.
+This is a boolean value (`true` or `false`) which indicates whether or not the 5GMS Application Function will attempt to register
+with a 5G Core, specifically the NRF.
 
-If this value is `true` then the `nrf` properties will describe the connection information for the NRF to register with. See [NRF Connection](#nrf-connection) for more details.
+If this value is `true` then the `nrf` properties will describe the connection information for the NRF to register with. See
+[NRF Connection](#nrf-connection) for more details.
 
-### M5 Interface Listening Address
+### SBI and default Interface Listening Address
 
 **Location(s):** `msaf.sbi.addr` and `msaf.sbi.port`
 
 The listening IP address is set in `msaf.sbi.addr` and the TCP port number is set in `msaf.sbi.port`.
+
+This address is used for SBI communications with other 5G Core Network Functions. It is also the default address for M1, M5 and
+Management interfaces if they are not explicitly set in the configuration.
+
+### M1 Interface Listening Address
+
+**Location(s):** `msaf.m1.addr` and `msaf.m1.port`
+**Version:** v1.2.0 and above
+
+The listening IP address is set in `msaf.m1.addr` and the TCP port number is set in `msaf.m1.port`.
+
+This is the communication address for external Application Service Providers to configure their services via the interface at
+reference point M1.
+
+### M5 Interface Listening Address
+
+**Location(s):** `msaf.m5.addr` and `msaf.m5.port`
+**Version:** v1.2.0 and above
+
+The listening IP address is set in `msaf.m5.addr` and the TCP port number is set in `msaf.m5.port`.
+
+This is the communication address for the 5GMS Aware Application on the User Equipment implementing the interface at reference
+point M5.
+
+### 5GMS AF Management Interface Listening Address
+
+**Location(s):** `msaf.maf.addr` and `msaf.maf.port`
+**Version:** v1.2.0 and above
+
+The listening IP address is set in `msaf.maf.addr` and the TCP port number is set in `msaf.maf.port`.
+
+This is a communication interface for local 5GMS Application Function management. This is not specified in TS 26.512 and is an
+extra interface for this implementation. This should always be listening on a secure network, e.g. localhost only.
 
 ### Application Servers
 
@@ -176,9 +228,10 @@ msaf:
 
 ### ContentHostingConfiguration file
 
-<span style='color:red'>**Note:** This setting will be removed from v1.2.0 onwards</span>
+<span style='color:red'>**Note:** This setting is removed from v1.2.0 onwards</span>
 
 **Location(s):** `msaf.contentHostingConfiguration`
+**Version:** Up to and including v1.1, removed in v1.2.0 onwards
 
 The hosting configuration to use comes from a ContentHostingConfiguration JSON object held in an external file. The file-path to this JSON file is stored in the `msaf.contentHostingConfiguration` property using an absolute or relative (to the `msaf.yaml` configuration file) file-path.
 
@@ -189,6 +242,7 @@ The ContentHostingConfiguration determines the configuration of the 5GMS Applica
 <span style='color:red'>**Note:** This setting will be removed from v1.2.0 onwards</span>
 
 **Location(s):** `msaf.certificates`
+**Version:** Up to and including v1.1, removed in v1.2.0 onwards
 
 To test the distribution of media via secure HTTPS, the 5GMS Application Function (and at runtime the 5GMS Application Server which
 will provide the hosting of the media) needs to be configured with one or more private key and public certificate pairs that can be
@@ -205,13 +259,47 @@ For a utility to quickly generate self-signed test certificates for a configurat
 <span style='color:red'>**Note:** This setting is removed from v1.1.0 onwards</span>
 
 **Location(s):** `msaf.provisioningSessionId`
+**Version:** Up to and including v1.0, removed in v1.1.0 onwards
 
 This setting provides the ProvisioningSessionId to use for MVP#2. This is here so that the Application Function and Application
 Server can be synchronised with the same identifier in their respective configurations.
 
 This is the only ProvisioningSessionId the MVP#2 5GMS Application Function will use.
 
+### Certificate Manager Program
+
+**Location(s):** `msaf.certificateManager`
+**Version:** From version v1.2.0 onwards
+
+This is the path of an external program that can manage certificates and request signing of certificates. The example certificate
+manager program will produce simple self signed certificates and will be the default certificate manager program set in the
+installed configuration.
+
+The Certificate Manager program follows the "External Certificate Management" specification from the ["Implement M1 Server Certificates Provisionign API" issue on github](https://github.com/5G-MAG/rt-5gms-application-function/issues/17).
+
+### Default caching ages
+
+**Location(s):** `msaf.serverResponseCacheControl.maxAge`, `msaf.serverResponseCacheControl.m1ProvisioningSessions`,
+                 `msaf.serverResponseCacheControl.m1ContentHostingConfigurations`,
+                 `msaf.serverResponseCacheControl.m1ServerCertificates`, `msaf.serverResponseCacheControl.m1ContentProtocols`,
+                 `msaf.serverResponseCacheControl.m5ServiceAccessInformation`
+**Version:** From version v1.2.0 onwards
+
+These configuration values give the caching time in seconds signalled with responses in the different interfaces.
+
+| Parameter | Purpose |
+| --- | --- |
+| `maxAge` | The default `max-age` caching value. |
+| `m1ProvisioningSessions` | The `max-age` for responses for the M1 ProvisioningSessions API. |
+| `m1ContentHostingConfigurations` | The `max-age` for responses for the M1 ContentHostingProvisioning API. |
+| `m1ServerCertificates` | The `max-age` for responses for the M1 ServerCertificatesProvisioning API. |
+| `m1ContentProtocols` | The `max-age` for responses for the M1 ContentProtocolsDiscovery API. |
+| `m5ServiceAccessInformation` | The `max-age` for responses for the M5 ServiceAccessInformation API. |
+
 ## Generating Test Certificates
+
+<span style='color:red'>**Note:** These instructions are not needed from v1.2.0 onwards as certificates are dynamically generated
+and signed.</span>
 
 To make the generation of certificates easier for testing, a script is available in the `~/rt-5gms-application-function/subprojects/rt-common-shared/5gms/scripts/make_self_signed_certs.py` which will generate an appropriate set of self-signed test certificates. This script requires the `python3` and `openssl` commands to be present, and the Python 3 YAML module. The script executes in the `python3` environment and uses the `openssl` command to generate the PEM certificate and private key file.
 
