@@ -2,7 +2,7 @@
 
 The details of these tests change with v1.2.0 of the 5GMS Application Function.
 
-If you are testing versions up to v1.1.x then please visit the [Testing: M5 Interface on v1.0.0](Testing-M5-Interface-on-v1.0.0)
+If you are testing versions up to v1.1.x then please visit the [Testing: M5 Interface on v1.0.0](Testing-the-M5-Interface-on-v1.0.0)
 wiki page.
 
 If you are testing the M5 interface on 5GMS Application Function v1.2.0 or above please visit the
