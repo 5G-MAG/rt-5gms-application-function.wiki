@@ -109,6 +109,13 @@ Once the configuration has been set, execute the 5GMS Application Function using
 ~/rt-5gms-application-function/install/bin/open5gs-msafd
 ```
 
+To run the `m1-session` tool with a local user installation the python path for the user installed module needs to be included in
+the `PYTHONPATH` environment variable.
+
+```bash
+PYTHONPATH=~/rt-5gms-application-function/install/lib/python*/site-packages export PYTHONPATH
+```
+
 ## Stopping
 
 Press CTRL-C on the terminal from which the 5GMS Application Function is running.
