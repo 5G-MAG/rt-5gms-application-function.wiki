@@ -116,6 +116,12 @@ the `PYTHONPATH` environment variable.
 PYTHONPATH=~/rt-5gms-application-function/install/lib/python*/site-packages export PYTHONPATH
 ```
 
+The default configuration for the `m1-session` tool will try to write the persistent store to `/var/cache/rt-5gms/m1-client`. This may not be accessible as a local user and therefore it is a good idea to change the `data_store` configuration setting to a place where the local user can write to:
+
+```bash
+~/rt-5gms-application-function/install/bin/m1-session configure set data_store ~/m1-client-data-store
+```
+
 ## Stopping
 
 Press CTRL-C on the terminal from which the 5GMS Application Function is running.

@@ -346,9 +346,94 @@ This will test the ability of the Application Function to allocate and retrieve 
 
    This shows that the 2a118b8e-c8a7-41ed-9d6e-cbf27240da7a certificate is waiting for a signed certificate to be uploaded.
 
-### Output public certificate
+### Output certificate details
 
-**TODO:** Test where we create a certificate and then retrieve and display the certificate.
+1. Stop the Application Function if it is already running.
+
+1. Remove previous configurations:
+
+   ```bash
+   rm -rf ~/rt-5gms-application-function/install/var/cache/rt-5gms/af/certificates
+   ```
+
+1. Start the Application Function:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/open5gs-msafd
+   ```
+
+1. Create a single Provisioning Session:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
+   ```
+
+1. Create a certificate
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session new-certificate -p ${provisioning_session_id}
+   ```
+
+   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the previous step.
+
+1. Display the details of the certificate
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session show-certificate -p ${provisioning_session_id} -c ${certificate_id}
+   ```
+
+   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in step 4 and
+   `${certificate_id}` is the certificate id of the certificate created in the previous step.
+
+   This will display the certificate details.
+
+   For example:
+
+   ```
+   Certificate details for d921a6e2-c977-41ed-ae8f-4f7bb018a30b:
+     Serial = 570812267048735513617861647966053937458169779179
+     Not before = 2023-03-23 12:40:10+00:00
+     Not after = 2023-06-21 12:40:10+00:00
+     Subject = C=GB,L=London,CN=localhost
+               key=E9:61:FD:5A:31:0C:ED:C0:B0:CC:29:0D:29:89:AE:EE:F9:25:89:CA
+     Issuer = C=GB,L=London,CN=localhost
+              key=E9:61:FD:5A:31:0C:ED:C0:B0:CC:29:0D:29:89:AE:EE:F9:25:89:CA
+     Subject Alternative Names:
+       DNS:localhost
+   ```
+
+1. Display the public certificate PEM data
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session show-certificate -p ${provisioning_session_id} -c ${certificate_id} -r
+   ```
+
+   The `-r` flag causes the command to display the "raw" output which is the PEM data for the certificate.
+
+   For example:
+
+   ```
+   -----BEGIN CERTIFICATE-----
+   MIIDWzCCAkOgAwIBAgIUY/wbeD1YUiEeBPLpxf8ldkkEE+swDQYJKoZIhvcNAQEL
+   BQAwMjELMAkGA1UEBhMCR0IxDzANBgNVBAcMBkxvbmRvbjESMBAGA1UEAwwJbG9j
+   YWxob3N0MB4XDTIzMDMyMzEyNDAxMFoXDTIzMDYyMTEyNDAxMFowMjELMAkGA1UE
+   BhMCR0IxDzANBgNVBAcMBkxvbmRvbjESMBAGA1UEAwwJbG9jYWxob3N0MIIBIjAN
+   BgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0bftLTaaXXpW1qIDHYTTmeIGvupy
+   G/dQpK5Ko9mW9IEcb+wfn2fX8SMHGA7O8TvpqUGEmyoBXIuIFmmeR+w5xQRcKkyi
+   NGhIhnUIfOqaevh4MCX/8Ius9NOjF0bz+aWtwOCmWKkNvknRMzClAeVRJm6g+U6m
+   IH30TE5H3ItiYxk63MNvuYeqIEK2rEKu69jWvTFkV1Wzd+5rH3ZC9qrt4uryUqAZ
+   X6XPx5AkQzbnBRQooDJzhqKgW+7YFWFtwi6WX8poGwx4RuruxYRLEBDfxRCE/1k6
+   ALP3IktsVp7rFqwOt0LRNH1+MLly/MIOEA+NjnaIReG3/6Kt7oAqiDCBpQIDAQAB
+   o2kwZzAdBgNVHQ4EFgQU6WH9WjEM7cCwzCkNKYmu7vklicowHwYDVR0jBBgwFoAU
+   6WH9WjEM7cCwzCkNKYmu7vklicowDwYDVR0TAQH/BAUwAwEB/zAUBgNVHREEDTAL
+   gglsb2NhbGhvc3QwDQYJKoZIhvcNAQELBQADggEBAIAELtWEMwzoXnaWRn74JngW
+   3DF5IUtdFOiEKPWzdju+RleUsQHm5hsbPxpAz/MDVKIQQBGrJNMNpMtJ1VNlAsJ1
+   7gndSkSFf0zw7+DxgKYiwNj7tbBU8yTW+qVyUJh6XUxOHlaLjXzct4jw/NgjrjRZ
+   YuwXKCebRf+DUtQGt87rSib+GVpI//XBweyd8D0vFnGPRU9yyAvuqUdfu7enGFMr
+   qyBBqTqrTgX9o852lrMnWbc+g+of90Ym9HkVpifmc12jZSJlfS4cykvwnRqwPC9f
+   YnNABBMDJwJOM8g69OIRw+67O01ZulRzCvSaSbBEG6xC08XAD7BJn9CPIMypHdw=
+   -----END CERTIFICATE-----
+   ```
 
 ### Upload a public certificate
 
@@ -402,10 +487,149 @@ This will test the ability of the Application Function to allocate and retrieve 
 
 ### Add a Content Hosting Configuration without certificates
 
-**TODO:**
+1. Stop the Application Function if it is already running.
+
+1. Remove previous configurations:
+
+   ```bash
+   rm -rf ~/rt-5gms-application-function/install/var/cache/rt-5gms/af/certificates
+   ```
+
+1. Start the Application Function:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/open5gs-msafd
+   ```
+
+1. Create a single Provisioning Session:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
+   ```
+
+1. Create the hosting configuration:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session set-stream -p ${provisioning_session_id} ~/rt-5gms-application-function/examples/ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest.json
+   ```
+
+   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the previous step.
+
+1. Check the provisioning session configuration:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session list -v
+   ```
+
+   This will display the provisioning session created, showing no certificates and the details from the example
+   ContentHostingConfiguration.
+
+   For example:
+
+   ```
+   2ef78712-c9a0-41ed-ac37-f9964ab0d12a:
+     Certificates:
+     ContentHostingConfiguration:
+       Name: Big Buck Bunny
+       Entry Point Path: BigBuckBunny_4s_onDemand_2014_05_09.mpd
+       Ingest:
+           Type: urn:3gpp:5gms:content-protocol:http-pull-ingest
+           URL: https://ftp.itec.aau.at/datasets/DASHDataset2014/BigBuckBunny/4sec/
+       Distributions:
+         - URL: http://localhost/m4d/provisioning-session-2ef78712-c9a0-41ed-ac37-f9964ab0d12a/
+           Canonical Domain Name: localhost
+   ```
+
+**Note:** The `m1-session new-stream` command is a convience command that will create a provisioning session, generate the
+ContentHostingConfiguration and set it in the newly created provisioning session. The above can also be done using:
+```
+~/rt-5gms-application-function/install/bin/m1-session new-stream -e MyAppId -a MyASPId -n 'Big Buck Bunny' 'https://ftp.itec.aau.at/datasets/DASHDataset2014/BigBuckBunny/4sec/' 'BigBuckBunny_4s_onDemand_2014_05_09.mpd'
+```
 
 ### Add a Content Hosting Configuration which uses an existing certificate
 
-**TODO:**
+1. Stop the Application Function if it is already running.
 
-**Note:** the `new-stream` convenience command will do all three steps for you.
+1. Remove previous configurations:
+
+   ```bash
+   rm -rf ~/rt-5gms-application-function/install/var/cache/rt-5gms/af/certificates
+   ```
+
+1. Start the Application Function:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/open5gs-msafd
+   ```
+
+1. Create a single Provisioning Session:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
+   ```
+
+1. Create a certificate:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session new-certificate -p ${provisioning_session_id}
+   ```
+
+   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the previous step.
+
+1. Generate a ContentHostingConfiguration using the certificate:
+
+   ```bash
+   sed "s/@certificate-id@/${certificate_id}/g" ~/rt-5gms-application-function/examples/ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest_https.json.tmpl > chc.json
+   ```
+
+   Where `${certificate_id}` is the certificate id of the certificate created in the previous step.
+
+1. Create the hosting configuration using the generated ContentHostingConfiguration:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session set-stream -p ${provisioning_session_id} chc.json
+   ```
+
+   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in step 4.
+
+1. Check the provisioning session configuration:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session list -v
+   ```
+
+   This will display the provisioning session created, showing no certificates and the details from the example
+   ContentHostingConfiguration.
+
+   For example:
+
+   ```
+   ed5079d6-c9a4-41ed-b2ad-41232d457177:
+     Certificates:
+       fbd05ddc-c9a4-41ed-b2ad-41232d457177:
+         Serial = 186484472102456711697672477872825927418601662068
+         Not before = 2023-03-23 18:03:15+00:00
+         Not after = 2023-06-21 18:03:15+00:00
+         Subject = C=GB,L=London,CN=localhost
+                   key=8A:C2:9A:48:15:6A:15:BB:EE:B7:A0:9E:07:7C:CB:A4:CF:7C:51:F5
+         Issuer = C=GB,L=London,CN=localhost
+                  key=8A:C2:9A:48:15:6A:15:BB:EE:B7:A0:9E:07:7C:CB:A4:CF:7C:51:F5
+         Subject Alternative Names:
+           DNS:localhost
+     ContentHostingConfiguration:
+       Name: Big Buck Bunny
+       Entry Point Path: BigBuckBunny_4s_onDemand_2014_05_09.mpd
+       Ingest:
+           Type: urn:3gpp:5gms:content-protocol:http-pull-ingest
+           URL: https://ftp.itec.aau.at/datasets/DASHDataset2014/BigBuckBunny/4sec/
+       Distributions:
+         - URL: https://localhost/m4d/provisioning-session-ed5079d6-c9a4-41ed-b2ad-41232d457177/
+           Canonical Domain Name: localhost
+           Certificate: fbd05ddc-c9a4-41ed-b2ad-41232d457177
+   ```
+
+**Note:** The `m1-session new-stream` command is a convience command that will create a provisioning session, generate the
+ContentHostingConfiguration and set it in the newly created provisioning session. The above configuration with the `m1-session` tool can also be done using this single command instead:
+```
+~/rt-5gms-application-function/install/bin/m1-session new-stream -e MyAppId -a MyASPId -n 'Big Buck Bunny' --ssl-only 'https://ftp.itec.aau.at/datasets/DASHDataset2014/BigBuckBunny/4sec/' 'BigBuckBunny_4s_onDemand_2014_05_09.mpd'
+```
