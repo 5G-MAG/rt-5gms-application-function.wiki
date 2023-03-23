@@ -109,18 +109,20 @@ Once the configuration has been set, execute the 5GMS Application Function using
 ~/rt-5gms-application-function/install/bin/open5gs-msafd
 ```
 
-To run the `m1-session` tool with a local user installation the python path for the user installed module needs to be included in
-the `PYTHONPATH` environment variable.
+For v1.2.0 and above:
 
-```bash
-PYTHONPATH=~/rt-5gms-application-function/install/lib/python*/site-packages export PYTHONPATH
-```
+   To run the `m1-session` tool with a local user installation the python path for the user installed module needs to be included in
+   the `PYTHONPATH` environment variable.
 
-The default configuration for the `m1-session` tool will try to write the persistent store to `/var/cache/rt-5gms/m1-client`. This may not be accessible as a local user and therefore it is a good idea to change the `data_store` configuration setting to a place where the local user can write to:
+   ```bash
+   PYTHONPATH=~/rt-5gms-application-function/install/lib/python*/site-packages export PYTHONPATH
+   ```
 
-```bash
-~/rt-5gms-application-function/install/bin/m1-session configure set data_store ~/m1-client-data-store
-```
+   The default configuration for the `m1-session` tool will try to write the persistent store to `/var/cache/rt-5gms/m1-client`. This may not be accessible as a local user and therefore it is a good idea to change the `data_store` configuration setting to a place where the local user can write to:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session configure set data_store ~/m1-client-data-store
+   ```
 
 ## Stopping
 
