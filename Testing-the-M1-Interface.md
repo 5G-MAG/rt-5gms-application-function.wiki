@@ -83,7 +83,7 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session list -v
    ```
 
-   This will list the provisioing session showing the Content Hosting Configuration attached to it.
+   This will list the provisioning session showing the Content Hosting Configuration attached to it.
 
    For example:
 
@@ -134,10 +134,10 @@ This will test the ability of the Application Function to allocate and retrieve 
 1. Delete the Provisioning Session by Id:
 
    ```bash
-   ~/rt-5gms-application-function/install/bin/m1-session del-stream -p ${provisioing_session_id}
+   ~/rt-5gms-application-function/install/bin/m1-session del-stream -p ${provisioning_session_id}
    ```
 
-   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the earlier step.
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in the earlier step.
 
    For example:
 
@@ -209,7 +209,7 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session new-certificate -p ${provisioning_session_id}
    ```
 
-   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the previous step.
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in the previous step.
 
 1. Check the Provisioning Session:
 
@@ -374,7 +374,7 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session new-certificate -p ${provisioning_session_id}
    ```
 
-   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the previous step.
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in the previous step.
 
 1. Display the details of the certificate
 
@@ -382,7 +382,7 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session show-certificate -p ${provisioning_session_id} -c ${certificate_id}
    ```
 
-   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in step 4 and
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in step 4 and
    `${certificate_id}` is the certificate id of the certificate created in the previous step.
 
    This will display the certificate details.
@@ -469,7 +469,7 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session protocols -p ${provisioning_session_id}
    ```
 
-   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the previous step.
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in the previous step.
 
    The available protocols will be listed.
 
@@ -513,7 +513,7 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session set-stream -p ${provisioning_session_id} ~/rt-5gms-application-function/examples/ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest.json
    ```
 
-   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the previous step.
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in the previous step.
 
 1. Check the provisioning session configuration:
 
@@ -574,7 +574,7 @@ ContentHostingConfiguration and set it in the newly created provisioning session
    ~/rt-5gms-application-function/install/bin/m1-session new-certificate -p ${provisioning_session_id}
    ```
 
-   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in the previous step.
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in the previous step.
 
 1. Generate a ContentHostingConfiguration using the certificate:
 
@@ -590,7 +590,7 @@ ContentHostingConfiguration and set it in the newly created provisioning session
    ~/rt-5gms-application-function/install/bin/m1-session set-stream -p ${provisioning_session_id} chc.json
    ```
 
-   Where `${provisioing_session_id}` is the provisioing session id of the session that was created in step 4.
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in step 4.
 
 1. Check the provisioning session configuration:
 
