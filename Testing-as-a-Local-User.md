@@ -115,7 +115,7 @@ For v1.2.0 and above:
    the `PYTHONPATH` environment variable.
 
    ```bash
-   PYTHONPATH=~/rt-5gms-application-function/install/lib/python*/site-packages export PYTHONPATH
+   PYTHONPATH=`find ~/rt-5gms-application-function/install -type d '(' -name 'site-packages' -o -name 'dist-packages' ')' -print` export PYTHONPATH
    ```
 
    The default configuration for the `m1-session` tool will try to write the persistent store to `/var/cache/rt-5gms/m1-client`. This may not be accessible as a local user and therefore it is a good idea to change the `data_store` configuration setting to a place where the local user can write to:
