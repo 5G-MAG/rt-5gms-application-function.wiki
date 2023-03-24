@@ -237,7 +237,7 @@ This will test the ability of the Application Function to allocate and retrieve 
            DNS:localhost
      ContentHostingConfiguration:
        Not defined
-   '''
+   ```
 
    This shows that for provisioning session 40b75340-c8a3-41ed-9d6e-cbf27240da7a there is a certificate with id
    4fff7e04-c8a3-41ed-9d6e-cbf27240da7a lasting for 90 days from 22nd Mar 2023. The "Subject" and "Issuer" both have the same
