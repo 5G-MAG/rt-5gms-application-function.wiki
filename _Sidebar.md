@@ -8,6 +8,7 @@
   - [Installing as a local user](Testing-as-a-Local-User)
   - [Configuring the Application Function](Configuring-the-Application-Function)
   - [Compatibility-information](Compatibility-information)
+  - [Features by Release](Feature-Matrix)
 ***
 - [Developing and Contributing](Developing-and-Contributing)
   - [Testing as a local user](Testing-as-a-Local-User)
