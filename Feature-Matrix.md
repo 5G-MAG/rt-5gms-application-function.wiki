@@ -4,6 +4,11 @@ The release versions of the 5GMS Application Function support differring sets of
 versions of the 3GPP specifications, and differring levels of feature support for those interfaces. The page attempts to capture
 the feature sets and specification versions for each release, starting with the most recent release or upcoming releases.
 
+## Key
+
+Where a feature of the specifications is supported the entry will be marked with &#x2611; and where it is unimplemented in that
+version the feature will be marked with &#x2610;.
+
 ## Upcoming Release v1.3.0
 
 <table><thead>
