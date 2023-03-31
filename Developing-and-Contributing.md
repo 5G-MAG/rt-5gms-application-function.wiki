@@ -46,11 +46,57 @@ system installation.
 - [Testing the M3 Interface](Testing-the-M3-Interface) (Introduced with v1.1.0 of the 5GMS Application Function)
 - [Testing the M5 Interface](Testing-the-M5-Interface)
 
-# Things to work on
+# Features
 
-The following is a list of possible areas of the project to work on:
-- Metrics Reporting
-- QoS Policy management
-- Edge Computing integration
-- Content Preparation
-- 5GMBS seamless switching
+The following describes the features of the Application Function that have been inmplement, due to be implemented or not planned
+yet.
+
+## Implemented in latest release (v1.2.0)
+
+- Interface at M1 (AP <=> AF)
+  - Provisioning Sessions (TS 26.512 v17.3.0)
+  - Content Protocols Discovery (TS 26.512 v17.3.0)
+  - Server Certificates Provisioning (TS 26.512 v17.3.0)
+  - Content Hosting Provisioning (TS 26.512 v17.3.0)
+- Interface at M3 (AS <=> AF)
+  - Server Certificates Provisioning
+  - Content Hosting Provisioning
+- Interface at M5 (UE <=> AF)
+  - Service Access Information (TS 26.512 v17.3.0)
+
+## Being worked on for pending releases
+
+This is a list of features being worked on for upcoming releases (and who is primarily working on that feature):
+
+- Data Collection AF ()
+- Interface at M1 (AP <=> AF)
+  - Policy Templates Provisioning (BBC)
+  - Metrics Reporting Provisioning ()
+- Interface at M5 (UE <=> AF)
+  - Network Assistance (BBC)
+  - Dynamic Policies (BBC)
+  - Metrics Reporting ()
+- Interface at R6 (AP <=> AF)
+  - Metrics Report Events ()
+- 5GMBS seamless switching ()
+
+## Unimplemented
+
+The following is a list of possible areas of the project to work on noting which interfaces each is for or where a component
+resides:
+
+- Direct Data Collection Client (UE)
+- Interface at M1 (AP <=> AF)
+  - Edge Computing integration
+  - Content Preparation Template Provisioning
+  - Consumption Reporting Provisioning
+  - Event Data Processing Provisioning
+- Interface at M3 (AS <=> AF)
+  - Lifecycle management (heartbeat/registration/deregistration)
+- Interface at M5 (UE <=> AF)
+  - Consumption Reporting
+- Interface at R4 (AS <=> AF)
+  - Media Streaming Access Reporting
+- Interface at R6 (AP <=> AF)
+  - Consumption Report Events
+  - Media Streaming Access Report Events
