@@ -70,6 +70,7 @@ This is a list of features being worked on for upcoming releases (and who is pri
 
 - Data Collection AF ()
 - Interface at M1 (AP <=> AF)
+  - Uplift to v17.4.0 (BBC)
   - Policy Templates Provisioning (BBC)
   - Metrics Reporting Provisioning ()
 - Interface at M5 (UE <=> AF)
