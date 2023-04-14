@@ -72,13 +72,11 @@ This is a list of features being worked on for upcoming releases (and who is pri
 - Interface at M1 (AP <=> AF)
   - Uplift to v17.4.0 (BBC)
   - Policy Templates Provisioning (BBC)
-  - Metrics Reporting Provisioning ()
+  - Metrics Reporting Provisioning (Fraunhofer Fokus)
 - Interface at M5 (UE <=> AF)
   - Network Assistance (BBC)
   - Dynamic Policies (BBC)
-  - Metrics Reporting ()
-- Interface at R6 (AP <=> AF)
-  - Metrics Report Events ()
+  - Metrics Reporting (Fraunhofer Fokus)
 - 5GMBS seamless switching ()
 
 ## Unimplemented
@@ -99,5 +97,6 @@ resides:
 - Interface at R4 (AS <=> AF)
   - Media Streaming Access Reporting
 - Interface at R6 (AP <=> AF)
+  - Metrics Report Events
   - Consumption Report Events
   - Media Streaming Access Report Events
