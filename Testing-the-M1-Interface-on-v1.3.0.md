@@ -270,6 +270,8 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session set-stream -p ${provisioning_session_id} ~/rt-5gms-application-function/examples/ContentHostingConfiguration_Big-Buck-Bunny_pull-ingest.json
    ```
 
+   Where `${provisioning_session_id}` is the Provisioning Session Id reported by the previous step.
+
    For this step one of the example configuration files from the `~/rt-5gms-application-function/examples` directory was used, but any valid ContentHostingConfiguration JSON file can be used.
 
 1. Check the Provisioning Session:
