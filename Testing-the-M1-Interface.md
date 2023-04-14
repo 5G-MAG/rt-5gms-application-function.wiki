@@ -85,7 +85,7 @@ This will test the ability of the Application Function to allocate and retrieve 
 
    This will list the provisioning session showing the Content Hosting Configuration attached to it.
 
-   For example:
+   For example, using the 5GMS Application Function before v1.3.0:
 
    ```
    1c961622-c803-41ed-83c5-e304b44dbd7e:
@@ -99,6 +99,23 @@ This will test the ability of the Application Function to allocate and retrieve 
        Distributions:
          - URL: http://localhost/m4d/provisioning-session-1c961622-c803-41ed-83c5-e304b44dbd7e/
            Canonical Domain Name: localhost
+   ```
+   ... or using the 5GMS Application Function from v1.3.0 onwards:
+   ```
+   39f4f698-daa0-41ed-862b-c1f4c44bccf3:
+     Certificates:
+     ContentHostingConfiguration:
+       Name: Big Buck Bunny
+       Ingest:
+         Type: urn:3gpp:5gms:content-protocol:http-pull-ingest
+         Pull Ingest?: True
+         URL: https://ftp.itec.aau.at/datasets/DASHDataset2014/BigBuckBunny/4sec/
+       Distributions:
+       - URL: http://localhost/m4d/provisioning-session-39f4f698-daa0-41ed-862b-c1f4c44bccf3/
+         Canonical Domain Name: localhost
+         Entry point:
+           Relative Path: BigBuckBunny_4s_onDemand_2014_05_09.mpd
+           Content Type: application/dash+xml
    ```
 
 ### Delete a provisioning session
@@ -153,7 +170,7 @@ This will test the ability of the Application Function to allocate and retrieve 
 
    There should be no provisioning sessions listed.
 
-1. Create a single Provisioning Session with stream:
+1. Create a single Provisioning Session with a stream identifier:
 
    ```bash
    ~/rt-5gms-application-function/install/bin/m1-session new-stream -e MyAppId -a MyASPId -n 'Test Stream' 'https://ftp.itec.aau.at/datasets/DASHDataset2014/BigBuckBunny/4sec/' 'BigBuckBunny_4s_onDemand_2014_05_09.mpd'
@@ -170,6 +187,9 @@ This will test the ability of the Application Function to allocate and retrieve 
    ```bash
    ~/rt-5gms-application-function/install/bin/m1-session del-stream 'https://ftp.itec.aau.at/datasets/DASHDataset2014/BigBuckBunny/4sec/' 'BigBuckBunny_4s_onDemand_2014_05_09.mpd'
    ```
+
+   **Note:** For 5GMS Application Function v1.3.0 or later the entry point (last command line parameter) can be any one of the entry
+   point relative paths present in a distribution configuration for the content hosting configuration of a provisioning session.
 
 1. Check the Provisioning Session is deleted:
 
