@@ -45,3 +45,129 @@ cd ~/rt-5gms-application-function/build
 sudo meson install --no-rebuild
 ```
 
+## Configuration of streams (v1.3.0 and above)
+
+To assist with runtime configuration of the Application Function when it is started as a Systemd service, there is a utility at `/usr/local/bin/msaf-configuration`. This utility uses two configuration files at `/etc/rt-5gms/af-sync.conf` and `/etc/rt-5gms/streams.json`. The utility will also write out the `m8.json` file to be distributed via the interface at reference point M8 to the 5GMS Aware Application running on the UE.
+
+### `/etc/rt-5gms/af-sync.conf` - `msaf-configuration` configuration file
+
+This file holds some configuration parameters for the `msaf-configuration` utility.
+
+```ini
+[af-sync]
+m5_authority = af.example.com:7777
+docroot = /var/cache/rt-5gms/as/docroots
+default_docroot = /usr/share/nginx/html
+```
+
+**m5_authority**: This should be set to the M5 address to advertise to the UE via the M8 application data object (default: 127.0.0.23:7777).
+**docroot**: This is the directory path to where the Application Server will configure the document roots for each domainNameAlias configured (default: /var/cache/rt-5gms/as/docroots).
+**default_docroot**: This is the directory path to the document root for the fallback virtual host offered by the Application Server (default: /usr/share/nginx/html).
+
+The defaults for *docroot* and *default_docroot* should not need to be set if the Application Server is running on the same host. These may need to be changed to network filesystem shares, shared with the 5GMS Application Server, if the AS runs on a different host.
+
+The *m5_authority* should be set the the external hostname and port that the Application Function M5 interface can be found at.
+
+### `/etc/rt-5gms/streams.json` - Configuration of media streams to synchronise with the Application Function
+
+This is a JSON file which contains the information required to configure the Provisioning Sessions and Content Hosting Configurations on the 5GMS Application Function.
+
+An example of this file would be:
+```json
+{
+    "aspId": "The ASP ID to use, can be omitted",
+    "appId": "The external application id to use for all provisioning sessions",
+    "streams": {
+        "stream-id-1": {
+            "name": "Abc123 media",
+            "ingestURL": "https://media.example.com/media_assets/abc123/",
+            "distributionConfigurations": [
+                {
+                    "domainNameAlias": "as.exmaple.com",
+                    "entryPoint": {
+                        "relativePath": "manifest.mpd",
+                        "contentType": "application/dash+xml",
+                        "profiles": ["urn:mpeg:dash:profile:isoff-on-demand:2011"]
+                    }
+                },
+                {
+                    "domainNameAlias": "as.exmaple.com",
+                    "entryPoint": {
+                        "relativePath": "manifest.m3u8",
+                        "contentType": "application/vnd.apple.mpegurl"
+                    }
+                }
+            ]
+        },
+        "stream-id-2": {
+            "name": "VOD service",
+            "ingestURL": "https://media.example.com/media_assets/",
+            "distributionConfigurations": [
+                {
+                    "domainNameAlias": "as.exmaple.com"
+                },
+                {
+                    "domainNameAlias": "as.exmaple.com",
+                    "certificateId": "cert1"
+                }
+            ]
+        }
+    },
+    "vodMedia": [
+        {
+            "name": "Def456 VOD Media",
+            "stream": "stream_id-2",
+            "entryPoints": [
+                {
+                    "relativePath": "def456/manifest.mpd",
+                    "contentType": "application/dash+xml",
+                    "profiles": ["urn:mpeg:dash:profile:isoff-live:2011"]
+                },
+                {
+                    "relativePath": "def456/manifest.m3u8",
+                    "contentType": "application/vnd.apple.mpegurl"
+                }
+            ]
+        },
+        {
+            "name": "Ghi789 VOD Media",
+            "stream": "stream_id-2",
+            "entryPoints": [
+                {
+                    "relativePath": "ghi789/manifest.mpd",
+                    "contentType": "application/dash+xml",
+                    "profiles": ["urn:mpeg:dash:profile:isoff-live:2011"]
+                },
+                {
+                    "relativePath": "ghi789/manifest.m3u8",
+                    "contentType": "application/vnd.apple.mpegurl"
+                }
+            ]
+        }
+    ]
+}
+```
+
+The format is a JSON object which has the following fields:
+- **aspID** - The Application Service Provider ID to provide when creating Provisioning Sessions.
+- **appID** - The external application ID to use when creating Provisioning Sessions.
+- **streams** - A description of the streams to configure, each in its own Provisioning Session.
+  - Each stream is identified in the configuration file by a unique identifier so that it may be referenced in the *vodMedia* field.
+  - The value for each stream contains the following fields:
+    - **name** - The name of the stream that will be configured in the ContentHostingConfiguration
+    - **ingestURL** - The base URL for media ingest from the media origin.
+    - **distributionConfigurations** - The array of distribution configurations that can appear in the ContentHostingConfiguration.
+      - See TS 26.512 for details of the format for this field.
+      - Any **certificateId** fields given in a distribution configuration will cause a certificate to be generated and the real certificate id will be substituted. Where the same certificate id is used for multiple entries in the *distributionConfigurations*, the same real certificate id will be substitued and that certificate only generated once.
+      - If an **entryPoint** field appears in any distribution configuration, then the M8 data file will contain an entry for this media and will use the *name* field for the stream as the media name and will only the include the Provisioning Session ID. The UE will be expected to consult the M5 interface for the entry point via the Service Access Information.
+      - If there are no *entryPoint*s then it is expected that the stream will be referenced from the *vodMedia* array in this configuration file.
+- **vodMedia** - Array of media asset objects to advertise directly in the `m8.json` M8 interface data file.
+  - Each entry will create a media entry in the M8 data file which will have 1 or more entry points associated with it.
+  - Each media asset in the array contains the following fields:
+    - **name** - The name to use for the media name in the M8 data file media entry.
+    - **stream** - A reference to a stream defined in the *streams* map in this configuration file.
+      - This is used to find the provisioning session id and distribution points for the stream.
+    - **entryPoints** - An array of relative entry points for the media assets.
+      - Each entry takes the same format as the *streams.distributionConfigurations.entryPoint*.
+  - Entry points for the media asset written to the M8 data file are absolute URLs and are derived from the *entryPoints* fields combined with each entry in *stream.distributionConfigurations*.
+

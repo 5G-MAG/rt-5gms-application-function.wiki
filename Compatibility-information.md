@@ -6,9 +6,10 @@ This page describes which versions will work with each other.
 
 | 5GMS AF release | 5GMS AS release | 5GMS Media Session Handler |
 | --- | --- | --- |
-| v1.0.0 | v1.0.0 and v1.0.1 | - |
-| v1.0.1 | v1.0.0 and v1.0.1 | - |
-| v1.1.0 | v1.1.0 | - |
-| v1.2.0 | v1.1.0 | - |
-| <span style="color: gray">v1.3.0</span> | <span style="color: gray">v1.1.0</span> | - |
+| [v1.0.0](https://github.com/5G-MAG/rt-5gms-application-function/releases/tag/rt-5gms-application-function-v1.0.0) | [v1.0.0](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.0.0) and [v1.0.1](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.0.1) | - |
+| [v1.0.1](https://github.com/5G-MAG/rt-5gms-application-function/releases/tag/rt-5gms-application-function-v1.0.1) | [v1.0.0](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.0.0) and [v1.0.1](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.0.1) | - |
+| [v1.1.0](https://github.com/5G-MAG/rt-5gms-application-function/releases/tag/rt-5gms-application-function-v1.1.0) | [v1.1.1](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.1.1) | - |
+| [v1.2.0](https://github.com/5G-MAG/rt-5gms-application-function/releases/tag/rt-5gms-application-function-v1.2.0) | [v1.1.1](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.1.1) | - |
+| [v1.2.1](https://github.com/5G-MAG/rt-5gms-application-function/releases/tag/rt-5gms-application-function-v1.2.1) | [v1.1.1](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.1.1) | - |
+| [v1.3.0](https://github.com/5G-MAG/rt-5gms-application-function/releases/tag/rt-5gms-application-function-v1.3.0) | [v1.1.2](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.1.2) | - |
 
