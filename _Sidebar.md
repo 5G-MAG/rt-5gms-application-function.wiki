@@ -1,6 +1,5 @@
 - [Home](Home)
 ***
-- [Introduction](Introduction-to-the-5GMS-Application-Function)
 - [Licensing](Licensing)
 ***
 - [Installation Guides](Installation-Guides)
