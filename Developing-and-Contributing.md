@@ -48,7 +48,7 @@ system installation.
 
 # Features
 
-The following describes the features of the Application Function that have been inmplement, due to be implemented or not planned
+The following describes the features of the Application Function that have been implemented, due to be implemented or not planned
 yet.
 
 ## Implemented in latest release (v1.2.0)
