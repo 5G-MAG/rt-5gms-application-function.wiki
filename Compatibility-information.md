@@ -1,10 +1,10 @@
-# 5GMS Application Function Compatibility
+# 5GMSd Application Function Compatibility
 
-Some versions of the 5GMS Application Function will only work with particular versions of the 5GMS Application Server and 5GMS Media Session Handler.
+Some versions of the 5GMSd Application Function will only work with particular versions of the 5GMS Application Server and 5GMS Media Session Handler.
 
 This page describes which versions will work with each other.
 
-| 5GMS AF release | 5GMS AS release | 5GMS Media Session Handler |
+| 5GMSd AF release | 5GMSd AS release | 5GMSd Media Session Handler |
 | --- | --- | --- |
 | [v1.0.0](https://github.com/5G-MAG/rt-5gms-application-function/releases/tag/rt-5gms-application-function-v1.0.0) | [v1.0.0](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.0.0) and [v1.0.1](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.0.1) | - |
 | [v1.0.1](https://github.com/5G-MAG/rt-5gms-application-function/releases/tag/rt-5gms-application-function-v1.0.1) | [v1.0.0](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.0.0) and [v1.0.1](https://github.com/5G-MAG/rt-5gms-application-server/releases/tag/rt-5gms-application-server-1.0.1) | - |
