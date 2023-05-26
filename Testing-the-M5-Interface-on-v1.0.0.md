@@ -1,4 +1,4 @@
-# Testing: M5 Interface (5GMS Application Function v1.0.0 to v1.1.x)
+# Testing: M5 Interface (5GMSd Application Function v1.0.0 to v1.1.x)
 
 To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User).
 
@@ -68,9 +68,9 @@ These tests describe the available actions and possible responses for the M5 Ser
 
 Interface URL: `http://${msaf.sbi.addr}:${msaf.sbi.port}/3gpp-m5/v2/service-access-information/${provisioningSessionId}`
 
-Where `${provisioningSessionId}` is the provisioning session identifier for the provisioning session. In a full 5GMS Application
+Where `${provisioningSessionId}` is the provisioning session identifier for the provisioning session. In a full 5GMSd Application
 Function this would come from the `Location` in the response on the interface at M1 to a createProvisioningSession API action.
-However, in the current version of the 5GMS Application Function there is only one provisioning session created at start up. The
+However, in the current version of the 5GMSd Application Function there is only one provisioning session created at start up. The
 currently valid provisioning session id can be found in the log output from the `open5gs-msafd` command in the line containing
 "INFO: Provisioning session = ".
 
@@ -80,7 +80,7 @@ currently valid provisioning session id can be found in the log output from the 
 
 If the ContentHostingConfiguration does not contain any `distributionConfigurations.certificateId` or
 `distributionConfigurations.domainNameAlias` properties then the `mediaPlayerEntry` in the ServiceAccessInformation will use the
-"http" protocol and the canonical hostname of the 5GMS Application Server as the authority part.
+"http" protocol and the canonical hostname of the 5GMSd Application Server as the authority part.
 
 1. Stop the AF if it is running.
 
