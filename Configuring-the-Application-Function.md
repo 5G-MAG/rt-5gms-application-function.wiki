@@ -1,10 +1,10 @@
-# Configuration of the 5GMS Application Function
+# Configuration of the 5GMSd Application Function
 
-The configuration file for the 5GMS Application function contains several settings
+The configuration file for the 5GMSd Application function contains several settings
 
 ## File Locations
 
-The configuration file for the 5GMS Application Function can be found in `${prefix}/etc/open5gs/msaf.yaml`, where `${prefix}` is
+The configuration file for the 5GMSd Application Function can be found in `${prefix}/etc/open5gs/msaf.yaml`, where `${prefix}` is
 the prefix used in the `meson` command (or `/usr/local` by default). By default this means that the configuration file will be
 found in `/usr/local/etc/open5gs/msaf.yaml`.
 
@@ -19,7 +19,7 @@ The location of the configuration file can be overridden at run-time by using th
 
 The configuration file is written in [YAML](https://yaml.org/) 1.1 file format.
 
-Various settings in the file control things like logging output, listening and connection addresses, details of associated 5GMS
+Various settings in the file control things like logging output, listening and connection addresses, details of associated 5GMSd
 Application Servers and other presets.
 
 ### Notation
@@ -36,7 +36,7 @@ We would refer to the field holding the value '`textual value`' as `YAML.files c
 
 ### Configuration Structure
 
-The following are the properties in the 5GMS Application Function configuration file and typical/default values:
+The following are the properties in the 5GMSd Application Function configuration file and typical/default values:
 
 ```yaml
 logging:
@@ -102,7 +102,7 @@ pathed properties will no longer point to the correct location and will either n
 
 The following properties may optionally contain relative paths:
 - `msaf.certificates` - This is the JSON certificates index, see [Certificates Index](#certificates-index) for more details.
-- `msaf.contentHostingConfiguration` - This is a ContentHostingConfiguration JSON object used to configure the 5GMS Application
+- `msaf.contentHostingConfiguration` - This is a ContentHostingConfiguration JSON object used to configure the 5GMSd Application
   Server, see [ContentHostingConfiguration file](#contenthostingconfiguration-file) for more details.
 
 ## Configuration Properties
@@ -125,8 +125,8 @@ When `logging.domain` is also set, then this setting only affects the minimum lo
 
 The `logging.domain` property limits the affect of the `logging.level` property. This contains a comma separated list of domains.
 
-Domains relevant to the 5GMS Application Function are:
-- `msaf` - 5GMS Application Function specific logging
+Domains relevant to the 5GMSd Application Function are:
+- `msaf` - 5GMSd Application Function specific logging
 - `sbi`  - Open5GS SBI library functions for Client/Server operations.
 - `app`  - Open5GS App library functions for generic Open5GS application routines.
 - `core` - Open5GS Core functions (e.g. low level socket handling, textual parsing and formatting, and memory management routines).
@@ -147,7 +147,7 @@ logging:
   level: none
 ```
 
-To turn debugging output on for the 5GMS Application Function:
+To turn debugging output on for the 5GMSd Application Function:
 
 ```yaml
 logging:
@@ -159,7 +159,7 @@ logging:
 
 **Location(s):** `msaf.open5gsIntegration`
 
-This is a boolean value (`true` or `false`) which indicates whether or not the 5GMS Application Function will attempt to register
+This is a boolean value (`true` or `false`) which indicates whether or not the 5GMSd Application Function will attempt to register
 with a 5G Core, specifically the NRF.
 
 If this value is `true` then the `nrf` properties will describe the connection information for the NRF to register with. See
@@ -191,7 +191,7 @@ reference point M1.
 
 The listening IP address is set in `msaf.m5.addr` and the TCP port number is set in `msaf.m5.port`.
 
-This is the communication address for the 5GMS Aware Application on the User Equipment implementing the interface at reference
+This is the communication address for the 5GMSd Aware Application on the User Equipment implementing the interface at reference
 point M5.
 
 ### 5GMS AF Management Interface Listening Address
@@ -201,14 +201,14 @@ point M5.
 
 The listening IP address is set in `msaf.maf.addr` and the TCP port number is set in `msaf.maf.port`.
 
-This is a communication interface for local 5GMS Application Function management. This is not specified in TS 26.512 and is an
+This is a communication interface for local 5GMSd Application Function management. This is not specified in TS 26.512 and is an
 extra interface for this implementation. This should always be listening on a secure network, e.g. localhost only.
 
 ### Application Servers
 
 **Location(s):** `msaf.applicationServers`
 
-This property is a list of associated 5GMS Application Servers. Each entry in the list must contain `canonicalHostname`,
+This property is a list of associated 5GMSd Application Servers. Each entry in the list must contain `canonicalHostname`,
 `urlPathPrefixFormat` and `m3Port` (since v1.1.0) properties.
 
 The `canonicalHostname` is the hostname or IP address of the Application Server. This is used to generate `mediaPlayerEntry` URLs for the ServiceAccessInformation objects available at interface M5 if no `domainNameAlias` is given in the ContentHostingConfiguration. From v1.1.0 of the Application Function, this is also the address that the Application Function will use for interface M3 communication with the Application Server.
@@ -235,7 +235,7 @@ msaf:
 
 The hosting configuration to use comes from a ContentHostingConfiguration JSON object held in an external file. The file-path to this JSON file is stored in the `msaf.contentHostingConfiguration` property using an absolute or relative (to the `msaf.yaml` configuration file) file-path.
 
-The ContentHostingConfiguration determines the configuration of the 5GMS Application Server including which certificates and keys to send to the Application Server.
+The ContentHostingConfiguration determines the configuration of the 5GMSd Application Server including which certificates and keys to send to the Application Server.
 
 ### Certificates Index
 
@@ -244,11 +244,11 @@ The ContentHostingConfiguration determines the configuration of the 5GMS Applica
 **Location(s):** `msaf.certificates`
 **Version:** Up to and including v1.1, removed in v1.2.0 onwards
 
-To test the distribution of media via secure HTTPS, the 5GMS Application Function (and at runtime the 5GMS Application Server which
+To test the distribution of media via secure HTTPS, the 5GMSd Application Function (and at runtime the 5GMSd Application Server which
 will provide the hosting of the media) needs to be configured with one or more private key and public certificate pairs that can be
 referenced from the ContentHostingConfiguration.
 
-To provide this configuration the 5GMS Application Function, an index file is used to map certificateId values to a file containing the private key, public certificate and optionally any intermediate CA public certificates, all in PEM format. The index file itself contains a JSON object where the keys are the certificateIds as found in the COntentHostingConfiguration files and the values are the relative (to the index file) or absolute path to the PEM file.
+To provide this configuration the 5GMSd Application Function, an index file is used to map certificateId values to a file containing the private key, public certificate and optionally any intermediate CA public certificates, all in PEM format. The index file itself contains a JSON object where the keys are the certificateIds as found in the COntentHostingConfiguration files and the values are the relative (to the index file) or absolute path to the PEM file.
 
 The filename of this JSON index file is stored in the `msaf.certificates` property of the `msaf.yaml` configuration file as a relative (to the configuration file) or absolute path.
 
@@ -264,7 +264,7 @@ For a utility to quickly generate self-signed test certificates for a configurat
 This setting provides the ProvisioningSessionId to use for MVP#2. This is here so that the Application Function and Application
 Server can be synchronised with the same identifier in their respective configurations.
 
-This is the only ProvisioningSessionId the MVP#2 5GMS Application Function will use.
+This is the only ProvisioningSessionId the MVP#2 5GMSd Application Function will use.
 
 ### Certificate Manager Program
 
