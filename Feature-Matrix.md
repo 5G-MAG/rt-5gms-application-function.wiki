@@ -1,7 +1,7 @@
-# 5GMS Application Function Supported Features
+# 5GMSd Application Function Supported Features
 
-The release versions of the 5GMS Application Function support differring sets of interfaces, as described by the different
-versions of the 3GPP specifications, and differring levels of feature support for those interfaces. The page attempts to capture
+The release versions of the 5GMSd Application Function support differing sets of interfaces, as described by the different
+versions of the 3GPP specifications, and differing levels of feature support for those interfaces. The page attempts to capture
 the feature sets and specification versions for each release, starting with the most recent release or upcoming releases.
 
 ## Key
