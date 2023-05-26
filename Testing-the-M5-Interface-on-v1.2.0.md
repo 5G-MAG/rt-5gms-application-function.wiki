@@ -1,4 +1,4 @@
-# Testing: M5 Interface (5GMS Application Function v1.2.x)
+# Testing: M5 Interface (5GMSd Application Function v1.2.x)
 
 To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User).
 
@@ -76,7 +76,7 @@ Where `${provisioningSessionId}` is the provisioning session identifier for the 
 
 If the ContentHostingConfiguration does not contain any `distributionConfigurations.certificateId` or
 `distributionConfigurations.domainNameAlias` properties then the `mediaPlayerEntry` in the ServiceAccessInformation will use the
-"http" protocol and the canonical hostname of the 5GMS Application Server as the authority part.
+"http" protocol and the canonical hostname of the 5GMSd Application Server as the authority part.
 
 1. Stop the AF if it is running.
 
