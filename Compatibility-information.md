@@ -1,6 +1,6 @@
 # 5GMSd Application Function Compatibility
 
-Some versions of the 5GMSd Application Function will only work with particular versions of the 5GMS Application Server and 5GMS Media Session Handler.
+Some versions of the 5GMSd Application Function will only work with particular versions of the 5GMSd Application Server and 5GMSd Media Session Handler.
 
 This page describes which versions will work with each other.
 
