@@ -1,4 +1,4 @@
-# 5GMS Application Function Licensing
+# 5GMSd Application Function Licensing
 
 **TODO: Add information about the licensing around the AF.**
 
