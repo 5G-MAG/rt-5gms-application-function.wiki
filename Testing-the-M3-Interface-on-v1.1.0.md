@@ -1,4 +1,4 @@
-# Testing: M3 Interface (5GMS Application Function v1.1.x)
+# Testing: M3 Interface (5GMSd Application Function v1.1.x)
 
 To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User).
 
@@ -21,8 +21,8 @@ For more information on configuring the Application Function (and generating sel
 
 # Testing
 
-These tests require a [5GMS Application Server](https://github.com/5G-MAG/rt-5gms-application-server) to be running. Please follow
-the instructions to [build, install and run the 5GMS Application Server](https://github.com/5G-MAG/rt-5gms-application-server#readme) as a system service or the [instructions to run the AS as a local user](https://github.com/5G-MAG/rt-5gms-application-server/wiki/Development-and-Testing) for a temporary installation for testing.
+These tests require a [5GMSd Application Server](https://github.com/5G-MAG/rt-5gms-application-server) to be running. Please follow
+the instructions to [build, install and run the 5GMSd Application Server](https://github.com/5G-MAG/rt-5gms-application-server#readme) as a system service or the [instructions to run the AS as a local user](https://github.com/5G-MAG/rt-5gms-application-server/wiki/Development-and-Testing) for a temporary installation for testing.
 
 ## Test Simple HTTP Configuration
 
