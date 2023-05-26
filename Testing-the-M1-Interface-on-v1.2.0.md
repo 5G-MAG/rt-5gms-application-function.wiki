@@ -1,11 +1,11 @@
-# Testing: M1 Interface (5GMS Application Function v1.2.x)
+# Testing: M1 Interface (5GMSd Application Function v1.2.x)
 
 To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User).
 
 # Testing
 
-These tests require a [5GMS Application Server](https://github.com/5G-MAG/rt-5gms-application-server) to be running. Please follow
-the instructions to [build, install and run the 5GMS Application Server](https://github.com/5G-MAG/rt-5gms-application-server#readme) as a system service or the [instructions to run the AS as a local user](https://github.com/5G-MAG/rt-5gms-application-server/wiki/Development-and-Testing) for a temporary installation for testing.
+These tests require a [5GMSd Application Server](https://github.com/5G-MAG/rt-5gms-application-server) to be running. Please follow
+the instructions to [build, install and run the 5GMSd Application Server](https://github.com/5G-MAG/rt-5gms-application-server#readme) as a system service or the [instructions to run the AS as a local user](https://github.com/5G-MAG/rt-5gms-application-server/wiki/Development-and-Testing) for a temporary installation for testing.
 
 ## Test Provisioning Sessions
 
@@ -242,7 +242,7 @@ This will test the ability of the Application Function to allocate and retrieve 
    This shows that for provisioning session 40b75340-c8a3-41ed-9d6e-cbf27240da7a there is a certificate with id
    4fff7e04-c8a3-41ed-9d6e-cbf27240da7a lasting for 90 days from 22nd Mar 2023. The "Subject" and "Issuer" both have the same
    designated name ("C=GB,L=London,CN=localhost") and key hash, showing that this is a self signed certificate. The
-   "Subject Alternative Names" contains one "DNS" entry for the canonical name of the 5GMS Application Server.
+   "Subject Alternative Names" contains one "DNS" entry for the canonical name of the 5GMSd Application Server.
 
 1. Create a certificate with a domain name:
 
@@ -250,7 +250,7 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session new-certificate -p ${provisioning_session_id} -d as.example.com
    ```
 
-   Since a domain name was requested, the `m1-session` tool will request a CSR from the 5GMS Application Function and sign it
+   Since a domain name was requested, the `m1-session` tool will request a CSR from the 5GMSd Application Function and sign it
    itself.
 
 1. Check the Provisioning Session:
@@ -293,7 +293,7 @@ This will test the ability of the Application Function to allocate and retrieve 
 
    This shows that there is now a second certificate (8aa9e5ac-c8a9-41ed-9d6e-cbf27240da7a) issued by
    "5G-MAG Reference Tools Local CA" and the Subject Common Name is the domain name alias used with the `-d` command line option
-   when the certificate was created. The canonical domain name of the 5GMS Application Server is the second Subject Alternative
+   when the certificate was created. The canonical domain name of the 5GMSd Application Server is the second Subject Alternative
    Name. These certificates last for 30 days by default.
 
 1. Reserve a certificate:
