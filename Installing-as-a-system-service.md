@@ -1,4 +1,4 @@
-# Installing the 5GMS Application Function as a System Service
+# Installing the 5GMSd Application Function as a System Service
 
 ## Install dependencies
 
@@ -22,11 +22,11 @@ cd rt-5gms-application-function
 git submodule update
 ```
 
-## Build the 5GMS Application Function
+## Build the 5GMSd Application Function
 
 The build process requires a working Internet connection as the API files are retrieved at build time.
 
-To build the 5GMS Application Function from the source:
+To build the 5GMSd Application Function from the source:
 
 ```bash
 cd ~/rt-5gms-application-function
@@ -47,7 +47,7 @@ sudo meson install --no-rebuild
 
 ## Configuration of streams (v1.3.0 and above)
 
-To assist with runtime configuration of the Application Function when it is started as a Systemd service, there is a utility at `/usr/local/bin/msaf-configuration`. This utility uses two configuration files at `/etc/rt-5gms/af-sync.conf` and `/etc/rt-5gms/streams.json`. The utility will also write out the `m8.json` file to be distributed via the interface at reference point M8 to the 5GMS Aware Application running on the UE.
+To assist with runtime configuration of the Application Function when it is started as a Systemd service, there is a utility at `/usr/local/bin/msaf-configuration`. This utility uses two configuration files at `/etc/rt-5gms/af-sync.conf` and `/etc/rt-5gms/streams.json`. The utility will also write out the `m8.json` file to be distributed via the interface at reference point M8 to the 5GMSd-Aware Application running on the UE.
 
 ### `/etc/rt-5gms/af-sync.conf` - `msaf-configuration` configuration file
 
@@ -64,13 +64,13 @@ default_docroot = /usr/share/nginx/html
 **docroot**: This is the directory path to where the Application Server will configure the document roots for each domainNameAlias configured (default: /var/cache/rt-5gms/as/docroots).
 **default_docroot**: This is the directory path to the document root for the fallback virtual host offered by the Application Server (default: /usr/share/nginx/html).
 
-The defaults for *docroot* and *default_docroot* should not need to be set if the Application Server is running on the same host. These may need to be changed to network filesystem shares, shared with the 5GMS Application Server, if the AS runs on a different host.
+The defaults for *docroot* and *default_docroot* should not need to be set if the Application Server is running on the same host. These may need to be changed to network filesystem shares, shared with the 5GMSd Application Server, if the AS runs on a different host.
 
 The *m5_authority* should be set the the external hostname and port that the Application Function M5 interface can be found at.
 
 ### `/etc/rt-5gms/streams.json` - Configuration of media streams to synchronise with the Application Function
 
-This is a JSON file which contains the information required to configure the Provisioning Sessions and Content Hosting Configurations on the 5GMS Application Function.
+This is a JSON file which contains the information required to configure the Provisioning Sessions and Content Hosting Configurations on the 5GMSd Application Function.
 
 An example of this file would be:
 ```json
