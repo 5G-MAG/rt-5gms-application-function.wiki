@@ -1,10 +1,10 @@
-# Testing the 5GMS Application Function as a Local User
+# Testing the 5GMSd Application Function as a Local User
 
 **TODO: Intro**
 
 ## Build Dependencies
 
-Before building the 5GMS Application Function, there are a few build dependencies that are needed.
+Before building the 5GMSd Application Function, there are a few build dependencies that are needed.
 
 The following are needed:
 - **Commands**
@@ -45,7 +45,7 @@ sudo apt install bison build-essential curl flex git default-jdk meson ninja-bui
 
 ## Retrieving the source
 
-When developing always use the `development` branch of the 5GMS Application Function.
+When developing always use the `development` branch of the 5GMSd Application Function.
 
 If you are intending to commit code back to the project then we advise creating your own "Fork" of the repository at <https://github.com/5G-MAG/rt-5gms-application-function>, and working on your own fork.
 
@@ -93,17 +93,17 @@ meson install -C build --no-rebuild
 ```
 
 It is advisable to review the configuration file in `~/rt-5gms-application-function/install/etc/open5gs/msaf.yaml` before running
-the 5GMS Application Function for the first time after installation.
+the 5GMSd Application Function for the first time after installation.
 
 ## Configuring
 
-The configuration can be found in `~/rt-5gms-application-function/install/etc/open5gs/msaf.yaml`. Edit this YAML file to change the operating configuration of the 5GMS Application Function.
+The configuration can be found in `~/rt-5gms-application-function/install/etc/open5gs/msaf.yaml`. Edit this YAML file to change the operating configuration of the 5GMSd Application Function.
 
 See the [Configuring the Application Function](Configuring-the-Application-Function) page for more details on the settings.
 
 ## Running
 
-Once the configuration has been set, execute the 5GMS Application Function using:
+Once the configuration has been set, execute the 5GMSd Application Function using:
 
 ```bash
 ~/rt-5gms-application-function/install/bin/open5gs-msafd
@@ -126,5 +126,5 @@ For v1.2.0 and above:
 
 ## Stopping
 
-Press CTRL-C on the terminal from which the 5GMS Application Function is running.
+Press CTRL-C on the terminal from which the 5GMSd Application Function is running.
 
