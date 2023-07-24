@@ -20,26 +20,25 @@ system installation.
 The following describes the features of the Application Function that have been implemented, due to be implemented or not planned
 yet.
 
-## Implemented in latest release (v1.2.0)
+## Implemented in latest release (v1.3.0)
 
 - Interface at M1 (AP <=> AF)
-  - Provisioning Sessions (TS 26.512 v17.3.0)
-  - Content Protocols Discovery (TS 26.512 v17.3.0)
-  - Server Certificates Provisioning (TS 26.512 v17.3.0)
-  - Content Hosting Provisioning (TS 26.512 v17.3.0)
+  - Provisioning Sessions (TS 26.512 v17.4.0)
+  - Content Protocols Discovery (TS 26.512 v17.4.0)
+  - Server Certificates Provisioning (TS 26.512 v17.4.0)
+  - Content Hosting Provisioning (TS 26.512 v17.4.0)
 - Interface at M3 (AS <=> AF)
   - Server Certificates Provisioning
   - Content Hosting Provisioning
 - Interface at M5 (UE <=> AF)
-  - Service Access Information (TS 26.512 v17.3.0)
+  - Service Access Information (TS 26.512 v17.4.0)
 
 ## Being worked on for pending releases
 
-This is a list of features being worked on for upcoming releases (and who is primarily working on that feature):
+This is a list of features being worked on for upcoming releases of the 5GMS Application Function (and who is primarily working on that feature):
 
-- Data Collection AF ()
 - Interface at M1 (AP <=> AF)
-  - Uplift to v17.4.0 (BBC)
+  - Uplift to v17.5.0 (BBC)
   - Policy Templates Provisioning (BBC)
   - Metrics Reporting Provisioning (Fraunhofer Fokus)
 - Interface at M5 (UE <=> AF)
@@ -63,9 +62,15 @@ resides:
   - Lifecycle management (heartbeat/registration/deregistration)
 - Interface at M5 (UE <=> AF)
   - Consumption Reporting
-- Interface at R4 (AS <=> AF)
-  - Media Streaming Access Reporting
-- Interface at R6 (AP <=> AF)
-  - Metrics Report Events
-  - Consumption Report Events
-  - Media Streaming Access Report Events
+- Data Collection AF
+  - Internal AF interface (originating at M5 (UE <=> AF))
+    - Collection of Metrics Reports
+    - Collection of Consumption Reports
+  - Interface at R4 (AS <=> AF)
+    - Media Streaming Access Reporting
+  - Interface at R5/R6 (AP <=> NWDAF/AF)
+    - Metrics Report Events
+    - Consumption Report Events
+    - Network Assistance Invocation Events
+    - Dynamic Policy Invocation Events
+    - Media Streaming Access Report Events
