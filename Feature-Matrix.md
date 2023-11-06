@@ -21,7 +21,7 @@ version the feature will be marked with &#x2610;.
 </ul></td><td><ul>
   <li>&#x2611; HTTP/1.1</li>
   <li>&#x2610; HTTP/2.0</li>
-  <li>&#x2610; HTTP/1.1 over SSL/TLS</li>
+  <li>&#x2611; HTTP/1.1 over SSL/TLS</li>
   <li>&#x2610; HTTP/2.0 over SSL/TLS</li>
 </ul></td><td><ul>
   <li>&#x2611; Content Hosting Provisioning</li>
@@ -33,7 +33,7 @@ version the feature will be marked with &#x2610;.
   <li>&#x2610; Edge Resources Provisioning</li>
   <li>&#x2610; Event Data Processing Provisioning</li>
   <li>&#x2611; Metrics Reporting Provisioning</li>
-  <li>&#x2610; Policy Templates Provisioning</li>
+  <li>&#x2611; Policy Templates Provisioning</li>
 </ul></td></tr>
 <tr valign="top"><td>M3 (client)</td><td><ul>
   <li>5G-MAG prototype</li>
@@ -52,14 +52,14 @@ version the feature will be marked with &#x2610;.
 </ul></td><td><ul>
   <li>&#x2611; HTTP/1.1</li>
   <li>&#x2610; HTTP/2.0</li>
-  <li>&#x2610; HTTP/1.1 over SSL/TLS</li>
+  <li>&#x2611; HTTP/1.1 over SSL/TLS</li>
   <li>&#x2610; HTTP/2.0 over SSL/TLS</li>
 </ul></td><td><ul>
   <li>&#x2611; Service Access Information</li>
   <li>&#x2611; Consumption Reporting</li>
-  <li>&#x2610; Dynamic Policies</li>
+  <li>&#x2611; Dynamic Policies</li>
   <li>&#x2611; Metrics Reporting</li>
-  <li>&#x2610; Network Assistance</li>
+  <li>&#x2611; Network Assistance</li>
 </ul></td></tr>
 <tr valign="top"><td>N5 (Npcf client/server)</td><td><ul>
   <li>TS 29.514 v17.8.0</li>
@@ -67,8 +67,8 @@ version the feature will be marked with &#x2610;.
   <li>&#x2611; HTTP/2.0</li>
   <li>&#x2611; HTTP/2.0 over SSL/TLS</li>
 </ul></td><td><ul>
-  <li>&#x2610; Policy Authorization</li>
-  <li>&#x2610; Policy Authorization Notifications</li>
+  <li>&#x2611; Policy Authorization</li>
+  <li>&#x2611; Policy Authorization Notifications</li>
 </ul></td></tr>
 <tr valign="top"><td>N33 (client)</td><td><ul>
   <li>TS 29.591 v17.9.0</li>
