@@ -6,7 +6,7 @@ the feature sets and specification versions for each release, starting with the 
 
 ## Key
 
-Where a feature of the specifications is supported the entry will be marked with &#x2611; and where it is unimplemented in that
+Where a feature of the specifications is supported the entry will be marked with &#x2611;, where it is being worked on and slated for the next release the feature will be marked with &#x270E; and where it is unimplemented in that
 version the feature will be marked with &#x2610;.
 
 ## Upcoming Release v1.4.0 (development branch)
@@ -32,8 +32,8 @@ version the feature will be marked with &#x2610;.
   <li>&#x2610; Content Preparation Templates Provisioning</li>
   <li>&#x2610; Edge Resources Provisioning</li>
   <li>&#x2610; Event Data Processing Provisioning</li>
-  <li>&#x2611; Metrics Reporting Provisioning</li>
-  <li>&#x2611; Policy Templates Provisioning</li>
+  <li>&#x270E; Metrics Reporting Provisioning</li>
+  <li>&#x270E; Policy Templates Provisioning</li>
 </ul></td></tr>
 <tr valign="top"><td>M3 (client)</td><td><ul>
   <li>5G-MAG prototype</li>
@@ -57,9 +57,9 @@ version the feature will be marked with &#x2610;.
 </ul></td><td><ul>
   <li>&#x2611; Service Access Information</li>
   <li>&#x2611; Consumption Reporting</li>
-  <li>&#x2611; Dynamic Policies</li>
-  <li>&#x2611; Metrics Reporting</li>
-  <li>&#x2611; Network Assistance</li>
+  <li>&#x270E; Dynamic Policies</li>
+  <li>&#x270E; Metrics Reporting</li>
+  <li>&#x270E; Network Assistance</li>
 </ul></td></tr>
 <tr valign="top"><td>N5 (Npcf client/server)</td><td><ul>
   <li>TS 29.514 v17.8.0</li>
