@@ -97,7 +97,13 @@ An example of this file would be:
                         "contentType": "application/vnd.apple.mpegurl"
                     }
                 }
-            ]
+            ],
+            "consumptionReporting": {
+                "reportingInterval": 30,
+                "samplePercentage": 50.00,
+                "locationReporting": true,
+                "accessReporting": true
+            }
         },
         "stream-id-2": {
             "name": "VOD service",
@@ -161,6 +167,14 @@ The format is a JSON object which has the following fields:
       - Any **certificateId** fields given in a distribution configuration will cause a certificate to be generated and the real certificate id will be substituted. Where the same certificate id is used for multiple entries in the *distributionConfigurations*, the same real certificate id will be substitued and that certificate only generated once.
       - If an **entryPoint** field appears in any distribution configuration, then the M8 data file will contain an entry for this media and will use the *name* field for the stream as the media name and will only the include the Provisioning Session ID. The UE will be expected to consult the M5 interface for the entry point via the Service Access Information.
       - If there are no *entryPoint*s then it is expected that the stream will be referenced from the *vodMedia* array in this configuration file.
+    - **consumptionReporting** - The optional consumption reporting configuration for the provisioning session.
+      - See TS 26.512 for details of this configuration.
+      - If this item is present then consumption reporting will be configured for the provisioning session.
+      - If this is an empty structure then consumption reporting is enabled for all clients using a single report at the end of the media playback.
+      - If the **reportingInterval** is given then the client will send a consumption report every **reportingInterval** seconds.
+      - If the **samplePercentage** is given this represents the percentage probability that a client will send consumption reports. At the start of the session the client determines a random number between 0 and 100 and if the value is less than or equal to this field value then the client will send reports for the session. If this field is not given then all clients will send reports.
+      - If the **locationReporting** field is present and is `true` then consumption reports will include UE location information.
+      - If the **accessReporting** field is present and is `true` then consumption reports will contain access information too.
 - **vodMedia** - Array of media asset objects to advertise directly in the `m8.json` M8 interface data file.
   - Each entry will create a media entry in the M8 data file which will have 1 or more entry points associated with it.
   - Each media asset in the array contains the following fields:
