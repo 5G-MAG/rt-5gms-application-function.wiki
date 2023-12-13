@@ -33,7 +33,7 @@ version the feature will be marked with &#x2610;.
   <li>&#x2610; Edge Resources Provisioning</li>
   <li>&#x2610; Event Data Processing Provisioning</li>
   <li>&#x270E; Metrics Reporting Provisioning</li>
-  <li>&#x270E; Policy Templates Provisioning</li>
+  <li>&#x2611; Policy Templates Provisioning</li>
 </ul></td></tr>
 <tr valign="top"><td>M3 (client)</td><td><ul>
   <li>5G-MAG prototype</li>
@@ -57,9 +57,9 @@ version the feature will be marked with &#x2610;.
 </ul></td><td><ul>
   <li>&#x2611; Service Access Information</li>
   <li>&#x2611; Consumption Reporting</li>
-  <li>&#x270E; Dynamic Policies</li>
+  <li>&#x2611; Dynamic Policies</li>
   <li>&#x270E; Metrics Reporting</li>
-  <li>&#x270E; Network Assistance</li>
+  <li>&#x2611; Network Assistance<sup>1</sup></li>
 </ul></td></tr>
 <tr valign="top"><td>N5 (Npcf client/server)</td><td><ul>
   <li>TS 29.514 v17.8.0</li>
@@ -114,6 +114,9 @@ version the feature will be marked with &#x2610;.
   <li>&#x2611; Binding Information Retrieval</li>
 </ul></td></tr>
 </tbody>
+<tfoot>
+<tr><td colspan="4">Notes:<br />1: Only the Delivery Boost feature of Network Assistance is implemented, the Throughput Estimation feature is still in development.</td></tr>
+</tfoot>
 </table>
 
 ## Release v1.3.0
