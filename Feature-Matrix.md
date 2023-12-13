@@ -115,7 +115,7 @@ version the feature will be marked with &#x2610;.
 </ul></td></tr>
 </tbody>
 <tfoot>
-<tr><td colspan="4">Notes:<br />1: Only the Delivery Boost feature of Network Assistance is implemented, the Throughput Estimation feature is still in development.</td></tr>
+<tr><td colspan="4"><b>Notes:</b><br />1: Only the Delivery Boost feature of Network Assistance is implemented, the Throughput Estimation feature is still in development.</td></tr>
 </tfoot>
 </table>
 
