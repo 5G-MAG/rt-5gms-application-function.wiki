@@ -57,14 +57,13 @@ version the feature will be marked with &#x2610;.
 </ul></td><td><ul>
   <li>&#x2611; Service Access Information</li>
   <li>&#x2611; Consumption Reporting</li>
-  <li>&#x2611; Dynamic Policies<ul>
-    <li>Service Data Flow Description Methods:<ul>
-      <li>&#x2610; 2 Tuple</li>
-      <li>&#x2611; 5 Tuple</li>
-      <li>&#x2610; ToS</li>
-      <li>&#x2610; Flow Label</li>
-      <li>&#x2610; Domain Name</li>
-    </ul></li>
+  <li>&#x2611; Dynamic Policies<br />
+      &nbsp; <b>Service Data Flow Description Methods:</b><ul>
+    <li>&#x2610; 2 Tuple</li>
+    <li>&#x2611; 5 Tuple</li>
+    <li>&#x2610; ToS</li>
+    <li>&#x2610; Flow Label</li>
+    <li>&#x2610; Domain Name</li>
   </ul></li>
   <li>&#x270E; Metrics Reporting</li>
   <li>&#x2611; Network Assistance<ul>
