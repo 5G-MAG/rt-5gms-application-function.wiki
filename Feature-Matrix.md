@@ -57,9 +57,20 @@ version the feature will be marked with &#x2610;.
 </ul></td><td><ul>
   <li>&#x2611; Service Access Information</li>
   <li>&#x2611; Consumption Reporting</li>
-  <li>&#x2611; Dynamic Policies</li>
+  <li>&#x2611; Dynamic Policies<ul>
+    <li>Service Data Flow Description Methods:<ul>
+      <li>&#x2610; 2 Tuple</li>
+      <li>&#x2611; 5 Tuple</li>
+      <li>&#x2610; ToS</li>
+      <li>&#x2610; Flow Label</li>
+      <li>&#x2610; Domain Name</li>
+    </ul></li>
+  </ul></li>
   <li>&#x270E; Metrics Reporting</li>
-  <li>&#x2611; Network Assistance<sup>1</sup></li>
+  <li>&#x2611; Network Assistance<ul>
+    <li>&#x2610; Throughput Estimation</li>
+    <li>&#x2611; Delivery Boost</li>
+  </ul></li>
 </ul></td></tr>
 <tr valign="top"><td>N5 (Npcf client/server)</td><td><ul>
   <li>TS 29.514 v17.8.0</li>
@@ -115,7 +126,7 @@ version the feature will be marked with &#x2610;.
 </ul></td></tr>
 </tbody>
 <tfoot>
-<tr><td colspan="4"><b>Notes:</b><br />1: Only the Delivery Boost feature of Network Assistance is implemented, the Throughput Estimation feature is still in development.</td></tr>
+<!--<tr><td colspan="4"><b>Notes:</b><br />1: Only the Delivery Boost feature of Network Assistance is implemented, the Throughput Estimation feature is still in development.</td></tr> -->
 </tfoot>
 </table>
 
