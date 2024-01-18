@@ -43,6 +43,12 @@ logging:
   level: info
   domain: msaf
 
+sbi:
+  server:
+    no_tls: true
+  client:
+    no_tls: true
+
 msaf:
   open5gsIntegration: false
   sbi:
@@ -60,6 +66,7 @@ msaf:
   applicationServers:
     - canonicalHostname: localhost
       urlPathPrefixFormat: /m4d/provisioning-session-{provisioningSessionId}/
+      m3Host: localhost                                                    # Added in v1.4.0
       m3Port: 7777                                                         # Added in v1.1.0
   certificate: examples/CertificatesIndex.json                             # Removed in v1.2.0
   contentHostingConfiguration: examples/ContentHostingConfiguration.json   # Removed in v1.2.0
@@ -72,6 +79,12 @@ msaf:
       m1ServerCertificates: 60                                             # Added in v1.2.0
       m1ContentProtocols: 86400                                            # Added in v1.2.0
       m5ServiceAccessInformation: 60                                       # Added in v1.2.0
+    dataCollectionDir: /usr/local/var/log/open5gs/reports                  # Added in v1.4.0
+    offerNetworkAssistance: false                                          # Added in v1.4.0
+    networkAssistance:                                                     # Added in v1.4.0
+      deliveryBoost:                                                       # Added in v1.4.0
+        minDlBitRate: 1 Mbps                                               # Added in v1.4.0
+        boostPeriod: 30                                                    # Added in v1.4.0 
 
 nrf:
   sbi:
@@ -79,6 +92,12 @@ nrf:
       - 127.0.0.10
       - ::1
       port: 7777
+
+bsf:
+  notificationListener:                                                    # Added in v1.4.0
+    - addr:
+      - 127.0.0.99
+      port: 7779
 
 parameter:
   no_ipv4: false
@@ -155,6 +174,20 @@ logging:
   domain: msaf
 ```
 
+### SBI interface security
+
+**Location(s):** `sbi.server.no_tls`, `sbi.server.cacert`, `sbi.server.key`, `sbi.server.cert`, `sbi.client.no_tls`, `sbi.client.cacert`, `sbi.client.key` and `sbi.client.cert`
+
+The `sbi.server.no_tls` indicates whether TLS should be configured for SBI server listening sockets. If `false` then no TLS is configured and the `sbi.server.cacert`, `sbi.server.key` and `sbi.server.cert` properties are ignored. If the `sbi.server.no_tls` property is `true` then the server will use:
+- `sbi.server.cacert` is the filename of a file containing a CA bundle, in PEM format, to use to authenticate client public certificates.
+- `sbi.server.key` is the filename of the private key, in PEM format, which is used for TLS connections for server sockets.
+- `sbi.server.cert` is the filename of the public certificate, in PEM format, that will be presented as server authentication for TLS connections for server sockets.
+
+The `sbi.client.no_tls` indicates whether TLS should be configured for outgoing client requests to other NFs. If `false` then no TLS is configured and the `sbi.client.cacert`, `sbi.client.key` and `sbi.client.cert` properties are ignored. If the `sbi.client.no_tls` property is `true` then outgoing client requests will use:
+- `sbi.client.cacert` is the filename of a file containing a CA bundle, in PEM format, to use to authenticate the server certificate presented by the remote NF.
+- `sbi.client.key` is the filename of a private key, in PEM format, to use for encrypting the client communications.
+- `sbi.client.cert` is the filename of the public certificate, in PEM format, to use for authenticating the client with the NF.
+
 ### Open5GS integration
 
 **Location(s):** `msaf.open5gsIntegration`
@@ -164,6 +197,8 @@ with a 5G Core, specifically the NRF.
 
 If this value is `true` then the `nrf` properties will describe the connection information for the NRF to register with. See
 [NRF Connection](#nrf-connection) for more details.
+
+This is required to be `true` if you wish to use the Network Assistance or Dynamic Policies features.
 
 ### SBI and default Interface Listening Address
 
@@ -215,15 +250,74 @@ The `canonicalHostname` is the hostname or IP address of the Application Server.
 
 The `urlPathPrefixFormat` is a template string that is used to set the first part of the URL path for distributions from the Application Server at interface M4. Where the template contains `{provisioningSessionId}` will be replaced by the provisioning session Id that is associated with the ContentHostingConfiguration.
 
-The TCP port at which the Application Server interface at M3 is listening is defined by the `m3Port` property. The combination of `canonicalHostname` and `m3Port` identifies the connection address that the Application Function will use. This property is only available from v1.1.0 onwards.
+The host name which is used for contacting the Application Server on the interface at M3 will be the `canonicalHostname` unless an `m3Host` property is defined for the application server, in which case the value of `m3Host` will be used as the host name to contact the Application Server at.
+
+The TCP port at which the Application Server interface at M3 is listening is defined by the `m3Port` property. The combination of `canonicalHostname` or `m3Host` and `m3Port` identifies the connection address that the Application Function will use. This property is only available from v1.1.0 onwards.
 
 Example:
 ```yaml
 msaf:
   applicationServers:
-    - canonicalHostname: localhost
+    - canonicalHostname: ext-as.example.com
       urlPathPrefixFormat: /{provisioningSessionId}/
+      m3Host: localhost
       m3Port: 7777
+```
+
+### Data Collection (Consumption Reporting)
+
+**Location(s):** `msaf.dataCollectionDir`
+**Versions:** v1.4.0 and above
+
+The Consumption Reporting feature uses a data collection directory to store sent reports in. The path for the data collection root can be set in `msaf.dataCollectionDir`. If not set then consumption reports are discarded after being received. There is no house-keeping for this directory, so an external house-keeping process must be used to free up disk space.
+
+### Network Assistance
+
+**Location(s):** `msaf.open5gsIntegration`, `nrf.sbi` and `bsf.notificationListener`
+**Versions:** v1.4.0 and above
+
+The Network Assistance feature requires both `msaf.open5gsIntegration` and `msaf.networkAssistance` to be `true` (or `yes`) to activate. The `nrf` settings must also point to a valid NRF NF, and will be used to find a BSF and/or the PCF which is handling the policies for the UE. The `bsf.notificationListener` sets the address and optional port that will be used to listen for BSF notifications.
+
+When active, this feature will be advertised as available via the Service Access Information objects returned from requests at interface M5.
+
+Example of active Network Assistance:
+```yaml
+msaf:
+  open5gsIntegration: yes
+  networkAssistance: yes
+
+nrf:
+  sbi:
+    - addr: 127.0.0.10
+      port: 7777
+
+bsf:
+  notificationListener:
+    - addr: 127.0.0.99
+
+```
+
+### Dynamic Policies
+
+**Location(s):** `msaf.open5gsIntegration`, `nrf.sbi` and `bsf.notificationListener`
+**Versions:** v1.4.0 and above
+
+This feature requires the `msaf.open5gsIntegration` to be `true` (or `yes`) and the `nrf` settings to point to a valid NRF NF. The `bsf.notificationListener` sets the address and optional port that will be used to listen for BSF notifications.
+
+Example of active Network Assistance:
+```yaml 
+msaf:
+  open5gsIntegration: yes
+  
+nrf:
+  sbi:
+    - addr: 127.0.0.10
+      port: 7777
+      
+bsf:
+  notificationListener:
+    - addr: 127.0.0.99
+      port: 9000     
 ```
 
 ### ContentHostingConfiguration file

@@ -103,7 +103,38 @@ An example of this file would be:
                 "samplePercentage": 50.00,
                 "locationReporting": true,
                 "accessReporting": true
-            }
+            },
+            "policies": [
+        		{
+		            "externalReference": "pol-ext-1",
+                    "applicationSessionContext": {
+        			    "sliceInfo": { "sst": 1, "sd": "000001" },
+                        "dnn": "internet"
+		            },
+        		    "qoSSpecification": {
+                        "qosReference": "qosRef1",
+		            	"maxAuthBtrUl": "10 Mbps",
+        			    "maxAuthBtrDl": "1 Gbps",
+                        "defPacketLossRateUl": 0,
+                        "defPacketLossRateDl": 5
+		            },
+                    "chargingSpecification": {
+                        "sponId": "sponsorIdentity1",
+                        "sponStatus": "SPONSOR_ENABLED",
+                        "gpsi": [
+                            "msimsi-447000123456",
+                            "msimsi-447000654321"
+                        ]
+                    }
+		        },
+                {
+                    "externalReference": "pol-ext-2",
+                    "qoSSpecification": {
+                        "maxAuthBtrUl": "100 Mbps",
+                        "maxAuthBtrDl": "2 Gbps"
+                    }
+                }
+	        ]
         },
         "stream-id-2": {
             "name": "VOD service",
@@ -175,6 +206,10 @@ The format is a JSON object which has the following fields:
       - If the **samplePercentage** is given this represents the percentage probability that a client will send consumption reports. At the start of the session the client determines a random number between 0 and 100 and if the value is less than or equal to this field value then the client will send reports for the session. If this field is not given then all clients will send reports.
       - If the **locationReporting** field is present and is `true` then consumption reports will include UE location information.
       - If the **accessReporting** field is present and is `true` then consumption reports will contain access information too.
+    - **policies** - The optional list of dynamic policy templates available for this stream.
+      - See TS 26.512 for details of PolicyTemplate configurations.
+      - If this item is present and has at least one entry then dynamic policies will be advertised to the clients for the provisioning session.
+      - Each object in the list must have an `externalReference` property, all other properties are optional.
 - **vodMedia** - Array of media asset objects to advertise directly in the `m8.json` M8 interface data file.
   - Each entry will create a media entry in the M8 data file which will have 1 or more entry points associated with it.
   - Each media asset in the array contains the following fields:
@@ -187,7 +222,7 @@ The format is a JSON object which has the following fields:
 
 In the example above there are two Provisioning Sessions which will be configured in the running Application Function.
 
-The first, *stream-id-1*, is for a single media asset. This will result in the the M8 data file containing an entry for the "Abc123 media" media asset which has no entry points, just a provisioning session Id. The M5 Service Access Information for this provisioning session will contain the two entry points defined, one for the DASH stream and one for the HLS stream both available using the HTTP protocol (no "certificateId" present).
+The first, *stream-id-1*, is for a single media asset. This will result in the the M8 data file containing an entry for the "Abc123 media" media asset which has no entry points, just a provisioning session Id. The M5 Service Access Information for this provisioning session will contain the two entry points defined, one for the DASH stream and one for the HLS stream both available using the HTTP protocol (no "certificateId" present). This stream will also request that half the clients submit consumption reports every 30 seconds which contain both location and access information. There will also be two dynamic policies advertised as available for use with this stream.
 
 The second, *stream-id-2*, will create a Provisioning Session which acts as a VOD entry point for multiple streams advertised via M8. There are two distribution points for this provisioning session, one HTTP and the other HTTPS. The M5 Service Access Information will have no entryPoints listed. The M8 data file entries using this provisioning session id will be derived from the *vodMedia* entries which reference stream *stream-id-2*.
 

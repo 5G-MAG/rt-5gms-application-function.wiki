@@ -20,6 +20,19 @@ system installation.
 The following describes the features of the Application Function that have been implemented, due to be implemented or not planned
 yet.
 
+## Implemented in the upcoming release (v1.4.0)
+
+- Interface at M1 (AP <=> AF)
+  - Consumption Reporting Provisioning (TS 26.512 v17.7.0)
+  - Dynamic Policy Templates Provisioning (TS 26.512 v17.7.0)
+- Interface at M5 (UE <=> AF)
+  - Consumption Reporting (TS 26.512 v17.7.0)
+  - Network Assistance (TS 26.512 v17.7.0)
+    - Delivery Boost only
+  - Dynamic Policies (TS 26.512 v17.7.0)
+    - 5 Tuple Service Flow Description method only.
+- Uplift of other interfaces to TS 26.512 v17.7.0
+
 ## Implemented in latest release (v1.3.0)
 
 - Interface at M1 (AP <=> AF)
@@ -38,12 +51,8 @@ yet.
 This is a list of features being worked on for upcoming releases of the 5GMS Application Function (and who is primarily working on that feature):
 
 - Interface at M1 (AP <=> AF)
-  - Uplift to v17.5.0 (BBC)
-  - Policy Templates Provisioning (BBC)
   - Metrics Reporting Provisioning (Fraunhofer Fokus)
 - Interface at M5 (UE <=> AF)
-  - Network Assistance (BBC)
-  - Dynamic Policies (BBC)
   - Metrics Reporting (Fraunhofer Fokus)
 - 5GMBS seamless switching ()
 
@@ -56,12 +65,11 @@ resides:
 - Interface at M1 (AP <=> AF)
   - Edge Computing integration
   - Content Preparation Template Provisioning
-  - Consumption Reporting Provisioning
   - Event Data Processing Provisioning
 - Interface at M3 (AS <=> AF)
   - Lifecycle management (heartbeat/registration/deregistration)
+  - Hosting activation/deactivation
 - Interface at M5 (UE <=> AF)
-  - Consumption Reporting
 - Data Collection AF
   - Internal AF interface (originating at M5 (UE <=> AF))
     - Collection of Metrics Reports

@@ -344,3 +344,16 @@ To test this
    **Note:** There may also be additional HTTP library information lines output by curl starting with a `*` character interspersed with the output.
 
    The HTTP response is a 404 status code with the body containing a ProblemDetail JSON object.
+
+## Consumption Reporting
+
+**TODO!**
+
+## Network Assistance
+
+**TODO!**
+
+## Dynamic Policies
+
+**TODO!**
+
