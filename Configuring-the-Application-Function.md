@@ -79,12 +79,12 @@ msaf:
       m1ServerCertificates: 60                                             # Added in v1.2.0
       m1ContentProtocols: 86400                                            # Added in v1.2.0
       m5ServiceAccessInformation: 60                                       # Added in v1.2.0
-    dataCollectionDir: /usr/local/var/log/open5gs/reports                  # Added in v1.4.0
-    offerNetworkAssistance: false                                          # Added in v1.4.0
-    networkAssistance:                                                     # Added in v1.4.0
-      deliveryBoost:                                                       # Added in v1.4.0
-        minDlBitRate: 1 Mbps                                               # Added in v1.4.0
-        boostPeriod: 30                                                    # Added in v1.4.0 
+  dataCollectionDir: /usr/local/var/log/open5gs/reports                    # Added in v1.4.0
+  offerNetworkAssistance: false                                            # Added in v1.4.0
+  networkAssistance:                                                       # Added in v1.4.0
+    deliveryBoost:                                                         # Added in v1.4.0
+      minDlBitRate: 1 Mbps                                                 # Added in v1.4.0
+      boostPeriod: 30                                                      # Added in v1.4.0 
 
 nrf:
   sbi:
@@ -273,18 +273,24 @@ The Consumption Reporting feature uses a data collection directory to store sent
 
 ### Network Assistance
 
-**Location(s):** `msaf.open5gsIntegration`, `nrf.sbi` and `bsf.notificationListener`
+**Location(s):** `msaf.open5gsIntegration`, `msaf.offerNetworkAssistance`, `msaf.networkAssistance`, `nrf.sbi` and `bsf.notificationListener`
 **Versions:** v1.4.0 and above
 
-The Network Assistance feature requires both `msaf.open5gsIntegration` and `msaf.networkAssistance` to be `true` (or `yes`) to activate. The `nrf` settings must also point to a valid NRF NF, and will be used to find a BSF and/or the PCF which is handling the policies for the UE. The `bsf.notificationListener` sets the address and optional port that will be used to listen for BSF notifications.
+The Network Assistance feature requires both `msaf.open5gsIntegration` and `msaf.offerNetworkAssistance` to be `true` (or `yes`) to activate. The `nrf` settings must also point to a valid NRF NF, and will be used to find a BSF and/or the PCF which is handling the policies for the UE. The `bsf.notificationListener` sets the address and optional port that will be used to listen for BSF notifications.
 
 When active, this feature will be advertised as available via the Service Access Information objects returned from requests at interface M5.
+
+The Delivery Boost Network Assistance feature will request a guaranteed minimum bit rate for a period of time on behalf of the client. The minimum bit rate used and the period of time are both configurable by setting the values for `msaf.networkAssistance.deliveryBoost.minDlBitRate` and `msaf.networkAssistance.deliveryBoost.boostPeriod` respectively. The `msaf.networkAssistance.deliveryBoost.minDlBitRate` must be expressed as a BitRate string according to TS 29.571, this is a decimal number followed by the bit rate units (`bps`, `Kbps`, `Mbps`, `Gbps` or `Tbps`), e.g. "0.5 Mbps" or "60 Kbps". The `msaf.networkAssistance.deliveryBoost.boostPeriod` is the integer number of seconds the boost will be activated for. These default to 1 Mbps for 30 seconds.
 
 Example of active Network Assistance:
 ```yaml
 msaf:
   open5gsIntegration: yes
-  networkAssistance: yes
+  offerNetworkAssistance: yes
+  networkAssistance:
+    deliveryBoost:
+      minDlBitRate: 1 Mbps
+      boostPeriod: 30
 
 nrf:
   sbi:
@@ -294,7 +300,6 @@ nrf:
 bsf:
   notificationListener:
     - addr: 127.0.0.99
-
 ```
 
 ### Dynamic Policies
