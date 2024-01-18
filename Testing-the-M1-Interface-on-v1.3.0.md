@@ -126,6 +126,8 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
    ```
 
+   **Hint:** Set the shell variable `provisioning_session_id` to the returned provisioning session id for use in later commands.
+
 1. Check the Provisioning Session:
 
    ```bash
@@ -239,7 +241,7 @@ This will test the ability of the Application Function to allocate and retrieve 
            Content Type: application/vnd.apple.mpegurl
    ```
 
-   The output shows that the ContentHostingConfiguration for Provisioing Sesison 74f4c492-dacf-41ed-87fe-93ba2b9b790a has two
+   The output shows that the ContentHostingConfiguration for Provisioning Session 74f4c492-dacf-41ed-87fe-93ba2b9b790a has two
    distribution configurations. There is one distribution configuration for DASH and one for HLS.
 
 ### Create a hosting configuration from a JSON file
@@ -263,6 +265,8 @@ This will test the ability of the Application Function to allocate and retrieve 
    ```bash
    ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
    ```
+
+   **Hint:** Set the shell variable `provisioning_session_id` to the returned provisioning session id for use in later commands.
 
 1. Upload the ContentHostingConfiguration JSON file:
 
@@ -333,6 +337,8 @@ This will test the ability of the Application Function to allocate and retrieve 
    ```bash
    ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
    ```
+
+   **Hint:** Set the shell variable `provisioning_session_id` to the returned provisioning session id for use in later commands.
 
 1. Create a certificate:
 
@@ -499,6 +505,8 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
    ```
 
+   **Hint:** Set the shell variable `provisioning_session_id` to the returned provisioning session id for use in later commands.
+
 1. Create a certificate
 
    ```bash
@@ -506,6 +514,8 @@ This will test the ability of the Application Function to allocate and retrieve 
    ```
 
    Where `${provisioning_session_id}` is the provisioning session id of the session that was created in the previous step.
+
+   **Hint:** Set the shell variable `certificate_id` to the returned certificate id for use in later commands.
 
 1. Display the details of the certificate
 
@@ -594,6 +604,8 @@ This will test the ability of the Application Function to allocate and retrieve 
    ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
    ```
 
+   **Hint:** Set the shell variable `provisioning_session_id` to the returned provisioning session id for use in later commands.
+
 1. List the Content Protocols for the Provisioning Session
 
    ```bash
@@ -637,6 +649,8 @@ This will test the ability of the Application Function to allocate and retrieve 
    ```bash
    ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
    ```
+
+   **Hint:** Set the shell variable `provisioning_session_id` to the returned provisioning session id for use in later commands.
 
 1. Create the hosting configuration:
 
@@ -698,6 +712,8 @@ ContentHostingConfiguration and set it in the newly created provisioning session
    ```bash
    ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
    ```
+
+   **Hint:** Set the shell variable `provisioning_session_id` to the returned provisioning session id for use in later commands.
 
 1. Create a certificate:
 
@@ -764,3 +780,71 @@ ContentHostingConfiguration and set it in the newly created provisioning session
 ```
 ~/rt-5gms-application-function/install/bin/m1-session new-stream -e MyAppId -a MyASPId -n 'Big Buck Bunny' --ssl-only 'https://ftp.itec.aau.at/datasets/DASHDataset2014/BigBuckBunny/4sec/' 'BigBuckBunny_4s_onDemand_2014_05_09.mpd'
 ```
+
+## Consumption Reporting (v1.4.0 and later)
+
+### Add a Consumption Reporting Configuration
+
+1. Stop the Application Function if it is already running.
+
+1. Remove previous configurations:
+
+   ```bash
+   rm -rf ~/rt-5gms-application-function/install/var/cache/rt-5gms/af/certificates
+   ```
+
+1. Start the Application Function:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/open5gs-msafd
+   ```
+
+1. Create a single Provisioning Session:
+
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session new-provisioning-session -e MyAppId -a MyASPId
+   ```
+
+   **Hint:** Set the shell variable `provisioning_session_id` to the returned provisioning session id for use in later commands.
+
+1. Create a Consumption Reporting Configuration for the Provisioning Session
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session set-consumption-reporting -p ${provisioning_session_id} --interval 15 --sample-percentage 66.66 --location-reporting --access-reporting
+   ```
+
+   Where `${provisioning_session_id}` is the provisioning session id of the session that was created in step 4.
+
+   This will set consumption reporting to every 15 seconds for 66.66% of clients and reports should include Location and Access reporting.
+
+   All Consumption Reporting parameters are optional so doing the following:
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session set-consumption-reporting -p ${provisioning_session_id}
+   ```
+   ...will request all clients send a single Consumption Report at the end of the media without Location or Access reports (the defaults for consumption reporting).
+
+### Show current Consumption Reporting Configuration
+
+1. Display the current Consumption Reporting Configuration for a Provisioning Session
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session show-consumption-reporting -p ${provisioning_session_id}
+   ```
+
+   Where `${provisioning_session_id}` is the provisioning session id of the session you wish to view.
+
+### Remove the Consumption Reporting Configuration
+
+1. Remove Consumption Reporting from a Provisioning Session
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session del-consumption-reporting -p ${provisioning_session_id}
+   ```
+
+   Where `${provisioning_session_id}` is the provisioning session id of the session you wish to remove consumption reporting from.
+
+1. Display the current Consumption Reporting Configuration for the Provisioning Session to check it has gone
+   ```bash
+   ~/rt-5gms-application-function/install/bin/m1-session show-consumption-reporting -p ${provisioning_session_id}
+   ```
+
+   Where `${provisioning_session_id}` is the provisioning session id of the session you wish to view.
+
+   This will report no Consumption Reporting Configuration is present.
