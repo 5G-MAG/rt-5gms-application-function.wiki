@@ -4,7 +4,7 @@
 # Importing the 5G-MAG Postman Collection
 Postman provides an easy way to export and import a collection of REST calls. To facilitate getting started, you can download our pre-defined Postman collections and environment here: 
 
-* [5G-MAG M1.postman_collection.json](https://github.com/5G-MAG/rt-5gms-application-function/files/14062691/5G-MAG.M1.postman_collection.json)
+* [5G-MAG M1.postman_collection.json](https://github.com/5G-MAG/rt-5gms-application-function/files/14064359/5G-MAG.M1.postman_collection.json)
 * [5G-MAG M5.postman_collection.json](https://github.com/5G-MAG/rt-5gms-application-function/files/14062693/5G-MAG.M5.postman_collection.json)
 * [5G-MAG.postman_environment.json](https://github.com/5G-MAG/rt-5gms-application-function/files/14062716/5G-MAG.postman_environment.json)
 
@@ -31,9 +31,13 @@ Click on `Send` on the top right. You should see a successful response (status c
 <img width="1066" alt="Bildschirmfoto 2024-01-26 um 09 28 04" src="https://github.com/5G-MAG/rt-5gms-application-function/assets/2427039/95422926-a2fb-4489-82c0-c07e39e4df86">
 
 
-The response body contains the `provisioningSessionId` of our created provisioning session. The `provisioningSessionId` is an important identifier and used in many of the `M1` and `M5` endpoints. Consequently, it makes sense to assign the `provisioningSessionId` to a variable as well. To do that highlight the value of the `provisioningSessionId` in the response body on the bottom, right-click and select `Set: 5G-MAG`. Then select `provisioning_session_id`.
+The response body contains the `provisioningSessionId` of our created provisioning session. The `provisioningSessionId` is an important identifier and used in many of the `M1` and `M5` endpoints. Consequently, it makes sense to assign the `provisioningSessionId` to a variable as well. Our collection contains a small script that automatically assigns the `provisioningSessionId` value of the response body to the `provisioning_session_id` variable:
   
-<img width="1088" alt="Bildschirmfoto 2024-01-26 um 09 34 10" src="https://github.com/5G-MAG/rt-5gms-application-function/assets/2427039/6a2d2a98-b25c-42b1-bf60-a54b379c837f">
+````js
+var responseBody = pm.response.json();
+var provisioningSessionId = responseBody.provisioningSessionId;
+pm.environment.set("provisioning_session_id", provisioningSessionId);
+````
 
 ## Retrieving a Provisioning Session
 Now that we have created a provisioning session and assigned its `provisioningSessionId` to our variable, we can directly call the `GET Provisioning Session` endpoint. As expected, our route contains the `m1_url` and the `provisioning_session_id` variable: `{{m1_url}}/3gpp-m1/v2/provisioning-sessions/{{provisioning_session_id}}`.
@@ -50,9 +54,12 @@ To manage consumption reporting configurations, proceed similarly to managing pr
 ## Policy Templates
 To manage policy templates, proceed similarly to managing provisioning sessions. Note that the `create` and `update` functions contain a `JSON` structure in the payload to define the required parameters. Moreover, `open5gsIntegration` must be enabled in the configuration of the Application Function. For more details, refer to the [Configuration Guide](https://github.com/5G-MAG/rt-5gms-application-function/wiki/Configuring-the-Application-Function).
 
-After successfully creating a policy template, assign the new `policyTemplateId` contained in the `Location` header to the `policy_template_id` variable:
+After successfully creating a policy template, the new `policyTemplateId` contained in the `Location` header is automatically assigned to the `policy_template_id` variable:
 
-<img width="1075" alt="Bildschirmfoto 2024-01-26 um 09 48 48" src="https://github.com/5G-MAG/rt-5gms-application-function/assets/2427039/14c333d6-50a5-445b-8534-ee10a123dbcf">
+````js
+var policyTemplateId = pm.response.headers.get("Location").split("/").pop()
+pm.environment.set("policy_template_id", policyTemplateId);
+````
 
 # Using M5
 The `M5` routes to query the Service Access Information, send a Consumption Report, create a Dynamic Policy resource and provision a new Network Assistance Session can be found in the `5G-MAG M5` folder. There is no additional configuration required, the routes for `M5` use the variables that we defined earlier as part of the configuration and the execution of `M1` endpoints. 
