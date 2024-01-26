@@ -2,7 +2,12 @@
 [Postman](https://www.postman.com/) is a popular API development and testing tool that allows users to create, send, and manage HTTP requests. It provides a user-friendly interface for building and testing API endpoints, making it easier for developers to collaborate and streamline the API development process. Postman comes in very handy when testing and working with the `M1` and `M5` interfaces of the Application Function.
 
 # Importing the 5G-MAG Postman Collection
-Postman provides an easy way to export and import a collection of REST calls. To facilitate getting started you can download our pre-defined Postman collection here. 
+Postman provides an easy way to export and import a collection of REST calls. To facilitate getting started, you can download our pre-defined Postman collections here: 
+
+* [5G-MAG M1.postman_collection.json](https://github.com/5G-MAG/rt-5gms-application-function/files/14062691/5G-MAG.M1.postman_collection.json)
+* [5G-MAG M5.postman_collection.json](https://github.com/5G-MAG/rt-5gms-application-function/files/14062693/5G-MAG.M5.postman_collection.json)
+
+
 
 After the download, open Postman and select `File->Import`. After a successful import you should see a collection like this:
 
