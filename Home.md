@@ -17,3 +17,4 @@ In this wiki you will find information about installing and running the Applicat
   - [Testing the M1 Interface](Testing-the-M1-Interface)
   - [Testing the M3 Interface](Testing-the-M3-Interface)
   - [Testing the M5 Interface](Testing-the-M5-Interface)
+  - [Testing with Postman](Testing-with-Postman)
