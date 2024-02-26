@@ -14,7 +14,7 @@ The following are needed:
   - flex
   - git
   - java
-  - meson (version 0.63.0 or higher) [^1]
+  - meson (version 0.63.0 or higher)[^1]
   - ninja
   - pip
   - python3
