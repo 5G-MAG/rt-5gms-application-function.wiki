@@ -14,7 +14,7 @@ The following are needed:
   - flex
   - git
   - java
-  - meson
+  - meson (version 0.63.0 or higher) [^1]
   - ninja
   - pip
   - python3
@@ -36,11 +36,14 @@ The following are needed:
   - venv
   - yaml
 
+[^1]: meson must be at least version 0.63.0 to patch open5gs properly, therefore it is suggested that this be installed using the python pip module to pull the latest version rather than relying on the packaged version from your operating system.
+
 These can be installed using your system package manager, for example:
 
 **Ubuntu and derivatives**
 ```bash
-sudo apt install bison build-essential curl flex git default-jdk meson ninja-build wget python3-pip python3-venv python3-setuptools python3-wheel python3-yaml libsctp-dev libgnutls28-dev libgcrypt-dev libssl-dev libidn11-dev libmongoc-dev libbson-dev libyaml-dev libnghttp2-dev libmicrohttpd-dev libcurl4-gnutls-dev libnghttp2-dev libtins-dev libtalloc-dev
+sudo apt install bison build-essential curl flex git default-jdk ninja-build wget python3-pip python3-venv python3-setuptools python3-wheel python3-yaml libsctp-dev libgnutls28-dev libgcrypt-dev libssl-dev libidn11-dev libmongoc-dev libbson-dev libyaml-dev libnghttp2-dev libmicrohttpd-dev libcurl4-gnutls-dev libnghttp2-dev libtins-dev libtalloc-dev
+sudo python3 -m pip install build meson
 ```
 
 ## Retrieving the source
