@@ -113,7 +113,7 @@ Once the configuration has been set, execute the 5GMSd Application Function usin
 ~/rt-5gms-application-function/install/bin/open5gs-msafd
 ```
 
-For v1.2.0 and above:
+For v1.2.0 to v1.4.0:
 
    To run the `m1-session` tool with a local user installation the python path for the user installed module needs to be included in
    the `PYTHONPATH` environment variable.
@@ -126,6 +126,24 @@ For v1.2.0 and above:
 
    ```bash
    ~/rt-5gms-application-function/install/bin/m1-session configure set data_store ~/m1-client-data-store
+   ```
+
+For v1.4.1 and above:
+
+   The `m1-session` tool has moved to the [rt-5gms-application-provider](https://github.com/5G-MAG/rt-5gms-application-provider)
+   repository. Please follow the instructions in that repository for manual installation of the M1 python tools and classes to
+   install the `msaf-configuration`, `m1-session` and `m1-client` tools either to your system or to a virtual python environment.
+
+   If you have installed the tools in the python virtual environment then activate the environment before proceeding, for example:
+
+   ```bash
+   source venv/bin/activate
+   ```
+
+   Then you can change the data store directory, for example:
+
+   ```bash
+   m1-session configure set data_store ~/m1-client-data-store
    ```
 
 ## Stopping
