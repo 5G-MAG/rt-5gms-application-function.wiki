@@ -1,3 +1,5 @@
+[MIGRATED]
+
 # Installing the 5GMSd Application Function as a System Service
 
 ## Install dependencies
