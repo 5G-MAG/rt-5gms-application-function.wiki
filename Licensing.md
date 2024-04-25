@@ -1,3 +1,5 @@
+[NOT MIGRATED, we will integrate in the repo pages]
+
 # 5GMSd Application Function Licensing
 
 **TODO: Add information about the licensing around the AF.**
