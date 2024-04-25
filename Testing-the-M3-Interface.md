@@ -1,3 +1,5 @@
+[MIGRATED]
+
 # Testing the M3 Interface
 
 Depending on which version of the 5GMSd Application Function you wish to test, the commands to test the interface at reference point M3 change.
