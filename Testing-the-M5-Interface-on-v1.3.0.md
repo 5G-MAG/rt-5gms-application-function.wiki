@@ -1,3 +1,5 @@
+[MIGRATED]
+
 # Testing: M5 Interface (5GMSd Application Function v1.3.0 and above)
 
 To prepare, follow the instructions for [local user building and installation](Testing-as-a-Local-User).
