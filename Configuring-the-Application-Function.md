@@ -1,3 +1,5 @@
+[MIGRATED]
+
 # Configuration of the 5GMSd Application Function
 
 The configuration file for the 5GMSd Application function contains several settings
