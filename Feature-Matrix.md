@@ -1,3 +1,5 @@
+[MIGRATED]
+
 # 5GMSd Application Function Supported Features
 
 The release versions of the 5GMSd Application Function support differing sets of interfaces, as described by the different
