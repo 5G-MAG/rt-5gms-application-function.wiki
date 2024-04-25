@@ -1,3 +1,5 @@
+[MIGRATED]
+
 # Testing: M1 Interface
 
 The details of these tests change with different versions of the 5GMSd Application Function.
