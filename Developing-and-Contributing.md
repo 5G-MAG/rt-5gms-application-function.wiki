@@ -1,3 +1,5 @@
+[MIGRATED]
+
 This page contains information for developers and contributors or those wishing to develop or contribute to the project.
 
 # Development
