@@ -1,3 +1,5 @@
+[MIGRATION]
+
 # Testing the 5GMSd Application Function as a Local User
 
 **TODO: Intro**
